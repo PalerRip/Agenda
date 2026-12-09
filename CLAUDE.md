@@ -59,9 +59,12 @@ No subir PDFs ni xlsx con nombres o datos personales.
 
 - Fuente: apps isoLab del autor, repo `PalerRip/isolab-apps` (https://palerrip.github.io/isolab-apps/). Rutas de cada app: `#teoria-N`, `#tipo-N`, `#relacion`, `#circuitos`, `#teoria-apuntes`.
 - En la página: constante `PLAN[u] = {app, nota, s:[16 sesiones {t, teo, pra, rec:[[etiqueta, ruta]]}]}`. Se muestra en el panel del día («Propuesta de sesión» + «Pasar al diario»), en la vista mensual (título) y en la sección «Diario de trabajo».
-- Criterio: en unidades muy extensas (neumática, alterna, bloques) teoría general y breve en cada sesión, seguida de ejercicios de la app.
-- **Hecho: U3 Neumática** (Fluid isoLab, solo dominio neumático; nunca términos de hidráulica): S1-S9 cálculo (presión, cilindro, fuerzas, muelle, consumo, Boyle y condiciones normales, dimensionado, compresores, método), S10-S14 circuitos (simbología, válvulas, n1-n9, PAU p1-p19), S15 simulacro, S16 examen.
-- Pendiente: U1, U2, U4, U5, U6, U7 con el mismo formato (apps materiales, estructuras, digital, alterna, termo, bloques).
+- **Criterio del autor (clave):** la materia se imparte orientada a la RESOLUCIÓN DE PROBLEMAS por falta de tiempo. No se da teoría descriptiva (qué es un compresor, válvulas, circuitos neumáticos…). En cada sesión solo la «teoría necesaria» para el tipo de ejercicio, explicada dentro del problema.
+- **Hecho (1.er trimestre):**
+  - U1 Ensayos (app materiales): tracción (σ, ε, Hooke/E, ¿deforma?, coef. seguridad, alargamiento/estricción, completos) S1-S7; Brinell S8-S9; Vickers S10-S11; Charpy (energía, resiliencia, ángulos, masa del martillo) S12-S13; relación, simulacro, examen.
+  - U2 Estructuras (app estructuras, sin rutas hash): equilibrio del sólido rígido S1-S7 (momento de una fuerza, apoyos y DSL, barra+cable, jabalcón/polea, apoyos lisos/escalera, PAU); vigas isostáticas solo con cargas puntuales S8-S14 (reacciones, cortante, flector y Mmáx, varias cargas, voladizo empotrado, vigas con voladizo); simulacro, examen.
+  - U3 Neumática (app fluidos, solo cálculo, nada de hidráulica ni circuitos): fuerzas S1-S5, consumo y condiciones normales S6-S8, dimensionado S9-S10, completos/varios cilindros/potencia S11-S13, relación, simulacro, examen.
+- Pendiente: U4, U5, U6, U7 con el mismo criterio (apps digital, alterna, termo, bloques). Rutas de Ensayos: `#teoria-b1..b4`, `#tipo-T1..T4`.
 
 ## Cómo funciona la página
 
@@ -101,3 +104,4 @@ No subir PDFs ni xlsx con nombres o datos personales.
 
 - **2026-12-09** · Creado el calendario de TeI II 2.º Bach B: secuenciación de 7 UD con colores, examen propuesto, cinta anual, tabla. Añadidos: cuadrícula con fines de semana estrechos, panel por día (diario, examen, sesión perdida, entregas/notas), vista mensual en grande, agenda, JSON. Fin de 2.º Bach fijado al 24 may. Repo `Agenda` creado y publicado en GitHub Pages.
 - **2026-12-09** · Paleta Mediterráneo, chips U/S en vista mensual y diario de trabajo de U3 Neumática basado en Fluid isoLab (sin hidráulica).
+- **2026-12-09** · Diarios reorientados a resolución de problemas: U1 Ensayos, U2 Estructuras y U3 Neumática (sin circuitos ni teoría de compresores).
