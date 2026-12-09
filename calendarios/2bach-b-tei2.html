@@ -40,6 +40,15 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
 .trk{height:64px;background:var(--soft);border-radius:6px;overflow:hidden}
 .tri span{position:absolute;top:0;height:100%;border-left:2px solid var(--ink);padding-left:6px;font-weight:600;font-size:14px;white-space:nowrap}
 .seg{position:absolute;top:10px;bottom:10px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#111;font-size:14px}
+.seg{border:0;cursor:pointer;font-family:inherit;padding:0}
+.seg:hover{box-shadow:0 0 0 2px var(--ink)}
+.us{list-style:none;padding:0;margin:0}
+.us li{border-top:1px solid var(--line);padding:10px 0}
+.us .hd2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.us .hd2 b{font-size:16px}
+.us button.dk{all:unset;cursor:pointer;color:var(--green);font-weight:800;white-space:nowrap}
+.us button.dk:hover{text-decoration:underline}
+.us p{margin:2px 0;font-size:15px}
 .hol{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--redbg) 0 6px,transparent 6px 12px)}
 .ex{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;background:var(--ink);transform:rotate(45deg);border:2px solid var(--bg)}
 .mon span{position:absolute;top:4px;font-size:13px;color:var(--mut);border-left:1px solid var(--line);padding-left:4px;white-space:nowrap}
@@ -168,6 +177,7 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band"><div class="wrap">
 <h2>El curso de un vistazo</h2>
+<p class="note" style="margin:-6px 0 10px">Pulsa una unidad para ver su propuesta sesión a sesión.</p>
 <div class="rib" id="rib"></div>
 </div></section>
 
@@ -278,55 +288,55 @@ let P;
 const APP='https://palerrip.github.io/isolab-apps/apps/';
 const PLAN={
 1:{app:'materiales',nota:'Enfoque de resolución de problemas: en cada sesión solo la teoría necesaria para el tipo de ejercicio.',s:[
- {t:'Tensión en una barra',teo:'Qué mide el ensayo de tracción y cómo es la probeta. Tensión σ = F/S; secciones circular, cuadrada y de tubo; unidades MPa, N/mm² y kp/mm².',pra:'T1b01 sección cuadrada, T1b02 fuerza para una tensión, T1b05 cambio de unidades, T1b07 tensión en un tubo.',rec:[['Teoría tracción','teoria-b2'],['Tipo T1','tipo-T1']]},
- {t:'Deformación y alargamiento',teo:'Deformación unitaria ε = ΔL/L0 y alargamiento en %. Longitud final.',pra:'T1b03 deformación y alargamiento en %, T1b08 longitud final, T1b10 alargamiento de un cable.',rec:[['Tipo T1','tipo-T1']]},
- {t:'Ley de Hooke y módulo de Young',teo:'σ = E·ε en la zona elástica. Diagrama σ–ε explicado sobre el problema: límite elástico, carga de rotura.',pra:'TA tensión, deformación y E; TB alargamiento con Hooke; T1b04 E a partir de σ y ε; T1m02 E con dos lecturas.',rec:[['Teoría tracción','teoria-b2'],['Tipo T1','tipo-T1']]},
- {t:'¿Queda deformada la pieza?',teo:'Comparar la tensión con el límite elástico: deformación elástica o permanente.',pra:'TD ¿queda deformada permanentemente?, T1m01 fuerza a partir del alargamiento, T1x01 cuerda de guitarra, T1x03 columpio.',rec:[['Tipo T1','tipo-T1']]},
- {t:'Tensión de trabajo y coeficiente de seguridad',teo:'σtrabajo = σE/n. Despejar el diámetro mínimo o la carga máxima admisible.',pra:'T1b06 tensión de trabajo, TE diámetro mínimo, TF carga máxima admisible, T1m05 diámetro de un tubo.',rec:[['Tipo T1','tipo-T1']]},
- {t:'Alargamiento, estricción y barras compuestas',teo:'Alargamiento y estricción tras la rotura. Barras de dos tramos o de dos materiales; cables inclinados.',pra:'TG alargamiento y estricción, T1m03 barra de dos tramos, T1b09 dos materiales, T1m07 carga con dos cables inclinados.',rec:[['Tipo T1','tipo-T1']]},
- {t:'Problemas completos de tracción',teo:'Lectura de la gráfica σ–ε y de tablas de registros de un ensayo.',pra:'TI ensayo completo por apartados, TX2 curva σ–ε de laboratorio, TX3 tabla de registros, T1a01 diseño por resistencia y rigidez.',rec:[['Tipo T1','tipo-T1']]},
- {t:'Dureza Brinell',teo:'HB = F/S de la huella (casquete esférico), diámetro de bola D y de huella d, constante de ensayo K y validez de la huella.',pra:'BA huella, superficie y HB; B1b01 fórmula directa; B1b02 carga según K; BB dos medidas y validez.',rec:[['Teoría dureza','teoria-b3'],['Tipo T2','tipo-T2']]},
- {t:'Brinell: carga en N y expresión normalizada',teo:'Carga en newtons (HBW), lectura de la expresión normalizada y cambio de bola con la misma K.',pra:'B1b04 carga en newtons, BD expresión normalizada, BC carga y huella esperada, B1m06 misma K con distinta bola.',rec:[['Tipo T2','tipo-T2']]},
- {t:'Dureza Vickers',teo:'HV = 1,854·F/d² con la diagonal media; superficie de la huella piramidal; carga en newtons.',pra:'VA dos diagonales, VB carga aplicada, V1b01 diagonal media, V1b03 carga en newtons.',rec:[['Teoría dureza','teoria-b3'],['Tipo T3','tipo-T3']]},
- {t:'Vickers: diagonal, espesor y comparación',teo:'Expresión normalizada Vickers, diagonal esperada, espesor mínimo de la pieza y comparación con Brinell.',pra:'VD expresión normalizada, V1b05 diagonal esperada, V1m02 espesor mínimo, V1m04 Vickers y Brinell en el mismo acero.',rec:[['Tipo T3','tipo-T3']]},
- {t:'Péndulo de Charpy: energía y resiliencia',teo:'Energía absorbida Ep = m·g·(h0 − h1), sección resistente bajo la entalla y resiliencia ρ = E/S.',pra:'CA energía absorbida, CB resiliencia, C1b01 sección resistente, C1b02 energía disponible del péndulo.',rec:[['Teoría resiliencia','teoria-b4'],['Tipo T4','tipo-T4']]},
- {t:'Charpy: ángulos y masa del martillo',teo:'Alturas a partir de los ángulos de caída y subida (h = L·(1 − cos α)). Unidades kpm/cm² y J/cm².',pra:'CC alturas a partir de ángulos, C1m02 masa del péndulo, C1m03 ¿romperá la probeta?, C1b04 resiliencia en kpm/cm².',rec:[['Tipo T4','tipo-T4']]},
- {t:'Relación de ejercicios',teo:'',pra:'Relación mixta de los cuatro ensayos generada en la app (niveles 1 y 2). Trabajo individual y corrección en común.',rec:[['Relación','relacion']]},
- {t:'Repaso y simulacro',teo:'Repaso del formulario.',pra:'Simulacro PAU de la app (un problema de cada ensayo) en condiciones de examen. Corrección en común.',rec:[['Problemas','problemas']]},
+ {t:'Tensión en una barra',teo:'Explico en qué consiste el ensayo de tracción y cómo es la probeta. Introducimos la tensión σ = F/S y cómo calcular la sección de una barra circular, cuadrada o de un tubo. Repasamos las unidades: 1 MPa = 1 N/mm² y 1 kp/mm² ≈ 9,8 MPa.',pra:'Calculamos la tensión que soporta una barra de sección cuadrada, la fuerza necesaria para producir una tensión dada y la tensión en un tubo. Terminamos con cambios de unidades de tensión.',rec:[['Teoría del ensayo de tracción','teoria-b2'],['Problemas de tracción','tipo-T1']]},
+ {t:'Deformación y alargamiento',teo:'Deformación unitaria ε = ΔL/L₀ y alargamiento en tanto por ciento. Cómo obtener la longitud final de la pieza.',pra:'Calculamos la deformación y el alargamiento de una barra, la longitud final a partir del alargamiento en % y cuánto se estira un cable de acero.',rec:[['Problemas de tracción','tipo-T1']]},
+ {t:'Ley de Hooke y módulo de Young',teo:'En la zona elástica σ = E·ε. Sobre el diagrama tensión–deformación señalo el límite elástico y la carga de rotura, solo lo necesario para los problemas.',pra:'Calculamos el módulo de Young a partir de la tensión y la deformación, el alargamiento de una barra aplicando Hooke y el módulo de Young con dos lecturas de un ensayo.',rec:[['Teoría del ensayo de tracción','teoria-b2'],['Problemas de tracción','tipo-T1']]},
+ {t:'¿Queda deformada la pieza?',teo:'Si la tensión supera el límite elástico σE la deformación es permanente; si no, la pieza recupera su longitud.',pra:'Comprobamos si una barra queda deformada permanentemente y calculamos la fuerza aplicada a partir del alargamiento medido. Aplicamos lo mismo a una cuerda de guitarra y a las cadenas de un columpio.',rec:[['Problemas de tracción','tipo-T1']]},
+ {t:'Tensión de trabajo y coeficiente de seguridad',teo:'La tensión de trabajo es σtrabajo = σE / n, siendo n el coeficiente de seguridad. Con ella despejamos la sección y el diámetro.',pra:'Calculamos el diámetro mínimo de una barra y de un tubo con un coeficiente de seguridad, y la carga máxima que puede soportar una pieza.',rec:[['Problemas de tracción','tipo-T1']]},
+ {t:'Alargamiento, estricción y barras compuestas',teo:'Alargamiento y estricción (reducción de sección) después de la rotura. Barras formadas por dos tramos o por dos materiales distintos.',pra:'Calculamos el alargamiento y la estricción tras romper una probeta, el alargamiento total de una barra de dos tramos y la tensión en dos cables inclinados que sujetan una carga.',rec:[['Problemas de tracción','tipo-T1']]},
+ {t:'Problemas completos de tracción',teo:'Cómo leer una gráfica tensión–deformación y una tabla de registros de laboratorio.',pra:'Resolvemos un ensayo de tracción completo por apartados, obtenemos los datos de una gráfica tensión–deformación y de una tabla de registros, y diseñamos una pieza que cumpla a la vez resistencia y alargamiento máximo.',rec:[['Problemas de tracción','tipo-T1']]},
+ {t:'Dureza Brinell',teo:'La dureza Brinell es HB = F/S, donde S es la superficie de la huella que deja la bola de diámetro D (huella de diámetro d). Constante de ensayo F = K·D² y condición de validez de la huella (d entre 0,25·D y 0,6·D).',pra:'Calculamos la superficie de la huella y la dureza Brinell, la carga que corresponde a cada constante de ensayo y comprobamos si una huella es válida a partir de dos medidas.',rec:[['Teoría de los ensayos de dureza','teoria-b3'],['Problemas de Brinell','tipo-T2']]},
+ {t:'Brinell: carga en newtons y expresión normalizada',teo:'Carga expresada en newtons (HBW = 0,102·F/S) y cómo se lee una expresión normalizada del tipo 250 HBW 10/3000. Qué ocurre al cambiar de bola manteniendo la misma constante.',pra:'Calculamos la dureza con la carga en newtons, interpretamos expresiones normalizadas, predecimos el diámetro de la huella esperada y repetimos un ensayo con otra bola.',rec:[['Problemas de Brinell','tipo-T2']]},
+ {t:'Dureza Vickers',teo:'La dureza Vickers es HV = 1,854·F/d², donde d es la media de las dos diagonales de la huella piramidal. Carga en kp o en newtons.',pra:'Calculamos la dureza Vickers a partir de las dos diagonales medidas, la carga que se aplicó en el ensayo y la superficie de la huella.',rec:[['Teoría de los ensayos de dureza','teoria-b3'],['Problemas de Vickers','tipo-T3']]},
+ {t:'Vickers: diagonal, espesor y comparación con Brinell',teo:'Expresión normalizada Vickers (por ejemplo 640 HV 30). Espesor mínimo de la pieza para que el ensayo sea válido.',pra:'Interpretamos expresiones normalizadas, calculamos la diagonal que dejará una carga dada, el espesor mínimo de la pieza y comparamos Vickers y Brinell en el mismo acero.',rec:[['Problemas de Vickers','tipo-T3']]},
+ {t:'Péndulo de Charpy: energía y resiliencia',teo:'La energía absorbida al romper la probeta es E = m·g·(h₀ − h₁). La resiliencia es esa energía dividida entre la sección que queda bajo la entalla.',pra:'Calculamos la energía disponible del péndulo, la energía absorbida por la probeta, la sección resistente bajo la entalla y la resiliencia.',rec:[['Teoría del ensayo de resiliencia','teoria-b4'],['Problemas de Charpy','tipo-T4']]},
+ {t:'Charpy: ángulos y masa del martillo',teo:'Las alturas se obtienen de los ángulos: h = L·(1 − cos α). Resiliencia en J/cm² y en kpm/cm².',pra:'Calculamos las alturas a partir de los ángulos de caída y de subida, la masa del martillo, si la probeta llegará a romperse y la resiliencia en kpm/cm².',rec:[['Problemas de Charpy','tipo-T4']]},
+ {t:'Relación de ejercicios',teo:'',pra:'Relación con problemas de los cuatro ensayos (tracción, Brinell, Vickers y Charpy) preparada con la app. Los resuelven individualmente y los corregimos en común.',rec:[['Relación de ejercicios','relacion']]},
+ {t:'Repaso y simulacro',teo:'Repaso del formulario.',pra:'Simulacro tipo PAU con un problema de cada ensayo, en condiciones de examen, y corrección en común.',rec:[['Problemas','problemas']]},
  {t:'Examen de la unidad 1',teo:'',pra:'Un problema de tracción y otro de dureza o de resiliencia.',rec:[]}]},
 2:{app:'estructuras',nota:'Dos partes: equilibrio del sólido rígido y vigas isostáticas con cargas puntuales.',s:[
- {t:'Momento de una fuerza',teo:'Componentes de una fuerza (seno y coseno). Momento respecto a un punto M = F·d, brazo y criterio de signos.',pra:'Momentos de fuerzas verticales e inclinadas respecto a distintos puntos de una barra.',rec:[['App','']]},
- {t:'Apoyos y diagrama del sólido libre',teo:'Reacciones de cada sujeción: apoyo móvil, articulación, empotramiento, cable y superficie lisa. Condiciones de equilibrio ΣFx = 0, ΣFy = 0, ΣM = 0.',pra:'Dibujar el diagrama del sólido libre de varias estructuras y plantear las ecuaciones.',rec:[['App','']]},
- {t:'Barra horizontal con cable',teo:'Tensión de un cable y reacciones en la articulación. Ángulo a partir de cotas (triángulo 3-4-5).',pra:'Barra con cable (señal de tráfico) y cable con cotas 3-4-5.',rec:[['App','']]},
- {t:'Jabalcón y cable con polea',teo:'Barra apoyada en un jabalcón; tensión que transmite una polea.',pra:'Barra con jabalcón y cable con polea.',rec:[['App','']]},
- {t:'Apoyos lisos y escalera',teo:'Reacción normal en superficies lisas. Escalera apoyada en el suelo y en una pared lisa.',pra:'Escalera en pared lisa y estructuras con apoyos lisos.',rec:[['App','']]},
- {t:'Problemas de equilibrio tipo PAU',teo:'',pra:'Estructuras aleatorias de la app: diagrama del sólido libre, tensiones de cables y reacciones en los apoyos.',rec:[['App','']]},
- {t:'Repaso de equilibrio',teo:'',pra:'Relación de equilibrio y corrección en común.',rec:[['App','']]},
- {t:'Viga biapoyada: reacciones',teo:'Viga isostática con cargas puntuales: reacciones en los apoyos con ΣM = 0 y ΣFy = 0.',pra:'Biapoyada con carga central y con carga excéntrica.',rec:[['App','']]},
- {t:'Esfuerzo cortante',teo:'Corte imaginario, criterio de signos y diagrama de cortantes con cargas puntuales (escalones).',pra:'Diagrama de cortantes de biapoyadas con una y dos cargas.',rec:[['App','']]},
- {t:'Momento flector',teo:'Momento flector por tramos, diagrama de flectores y momento máximo donde el cortante cambia de signo.',pra:'Diagrama de flectores y Mmáx de las vigas de la sesión anterior.',rec:[['App','']]},
- {t:'Biapoyada con varias cargas',teo:'',pra:'Biapoyada con dos y tres cargas y con cargas opuestas: reacciones, V y M.',rec:[['App','']]},
- {t:'Voladizo empotrado',teo:'Empotramiento: reacción vertical y momento de empotramiento. Diagramas de una ménsula.',pra:'Ménsula con carga en punta y con carga intermedia.',rec:[['App','']]},
- {t:'Vigas con voladizo',teo:'',pra:'Voladizo derecho e izquierdo y doble voladizo: reacciones y diagramas de V y M.',rec:[['App','']]},
- {t:'Relación de vigas',teo:'',pra:'Relación de vigas con cargas puntuales; comprobación con los diagramas típicos de la app.',rec:[['App','']]},
- {t:'Repaso y simulacro',teo:'',pra:'Un problema de equilibrio y otro de vigas en condiciones de examen. Corrección en común.',rec:[['App','']]},
+ {t:'Momento de una fuerza',teo:'Descomposición de una fuerza en sus componentes horizontal y vertical (con seno y coseno). Momento respecto a un punto M = F·d, distancia perpendicular y criterio de signos.',pra:'Calculamos momentos de fuerzas verticales e inclinadas respecto a distintos puntos de una barra.',rec:[['Abrir la app','']]},
+ {t:'Apoyos y diagrama del sólido libre',teo:'Qué reacciones introduce cada sujeción: apoyo móvil, articulación, empotramiento, cable y superficie lisa. Condiciones de equilibrio: suma de fuerzas horizontales = 0, suma de fuerzas verticales = 0 y suma de momentos = 0.',pra:'Dibujamos el diagrama del sólido libre de varias estructuras y planteamos sus tres ecuaciones de equilibrio.',rec:[['Abrir la app','']]},
+ {t:'Barra horizontal sujeta con un cable',teo:'Tensión de un cable y reacciones en la articulación. Cómo sacar el ángulo del cable a partir de las cotas (triángulo 3-4-5).',pra:'Calculamos la tensión del cable y las reacciones de una barra que sostiene una señal de tráfico, y repetimos con el ángulo dado por cotas.',rec:[['Abrir la app','']]},
+ {t:'Jabalcón y cable con polea',teo:'Barra apoyada en un jabalcón (puntal inclinado). Una polea cambia la dirección de la tensión sin cambiar su valor.',pra:'Calculamos la fuerza en el jabalcón y las reacciones, y la tensión de un cable que pasa por una polea.',rec:[['Abrir la app','']]},
+ {t:'Apoyos lisos y escalera',teo:'En una superficie lisa la reacción es perpendicular a ella (sin rozamiento).',pra:'Calculamos las reacciones de una escalera apoyada en el suelo y en una pared lisa, y de otras estructuras con apoyos lisos.',rec:[['Abrir la app','']]},
+ {t:'Problemas de equilibrio tipo PAU',teo:'',pra:'Estructuras variadas de la app: diagrama del sólido libre, tensiones de los cables y reacciones en los apoyos.',rec:[['Abrir la app','']]},
+ {t:'Repaso de equilibrio',teo:'',pra:'Relación de problemas de equilibrio y corrección en común.',rec:[['Abrir la app','']]},
+ {t:'Viga biapoyada: reacciones',teo:'Viga isostática con cargas puntuales: reacciones en los apoyos con suma de momentos = 0 y suma de fuerzas verticales = 0.',pra:'Calculamos las reacciones de una viga biapoyada con una carga centrada y con una carga desplazada.',rec:[['Abrir la app','']]},
+ {t:'Esfuerzo cortante',teo:'Corte imaginario de la viga, criterio de signos y diagrama de esfuerzos cortantes: con cargas puntuales queda en escalones.',pra:'Dibujamos el diagrama de cortantes de vigas biapoyadas con una y con dos cargas.',rec:[['Abrir la app','']]},
+ {t:'Momento flector',teo:'Momento flector por tramos y su diagrama. El momento máximo está donde el cortante cambia de signo.',pra:'Dibujamos el diagrama de momentos flectores y calculamos el momento máximo de las vigas de la sesión anterior.',rec:[['Abrir la app','']]},
+ {t:'Biapoyada con varias cargas',teo:'',pra:'Vigas biapoyadas con dos y tres cargas y con cargas en sentidos opuestos: reacciones, cortantes y flectores.',rec:[['Abrir la app','']]},
+ {t:'Viga en voladizo empotrada',teo:'El empotramiento da una reacción vertical y un momento de empotramiento.',pra:'Calculamos reacciones y diagramas de una viga en voladizo con la carga en el extremo y con la carga en un punto intermedio.',rec:[['Abrir la app','']]},
+ {t:'Vigas con voladizo',teo:'',pra:'Vigas con un voladizo a la derecha, a la izquierda o a ambos lados: reacciones y diagramas de cortantes y flectores.',rec:[['Abrir la app','']]},
+ {t:'Relación de vigas',teo:'',pra:'Relación de vigas con cargas puntuales. Comprobamos los resultados con los diagramas típicos de la app.',rec:[['Abrir la app','']]},
+ {t:'Repaso y simulacro',teo:'',pra:'Un problema de equilibrio y otro de vigas en condiciones de examen, y corrección en común.',rec:[['Abrir la app','']]},
  {t:'Examen de la unidad 2',teo:'',pra:'Un problema de equilibrio del sólido rígido y otro de reacciones y diagramas de una viga.',rec:[]}]},
 3:{app:'fluidos',nota:'Solo neumática y orientada al cálculo: compresores, válvulas y circuitos no se dan como teoría; los conceptos se explican dentro de cada problema.',s:[
- {t:'Presión y fuerza en un cilindro',teo:'p = F/S, unidades (bar, Pa, MPa), presión manométrica y absoluta. Partes del cilindro, explicadas sobre el primer problema.',pra:'Conversiones de unidades y f2 cilindro ideal: relación de diámetros y fuerzas.',rec:[['Teoría 1','teoria-1'],['Teoría 3','teoria-3'],['Tipo 1','tipo-1']]},
- {t:'Doble efecto: avance y retroceso',teo:'Superficie del émbolo S y de la corona S′: por qué el retroceso es más débil.',pra:'f1 fuerzas de avance y retroceso, estilo PAU k5 doble efecto ideal.',rec:[['Teoría 3','teoria-3'],['Tipo 1','tipo-1']]},
- {t:'Rozamiento y rendimiento',teo:'Fuerza real F = η·p·S; rozamiento como porcentaje de la teórica.',pra:'f6 presión para igualar retroceso y avance, estilo PAU k7 cilindro pequeño a alta presión.',rec:[['Tipo 1','tipo-1']]},
- {t:'Simple efecto con muelle',teo:'Fuerza del muelle Fm = F0 + k·x; fuerza útil al principio y al final de la carrera.',pra:'f3 y f4 muelle y rozamiento, estilo PAU k3 fuerza al inicio y al final.',rec:[['Teoría 4','teoria-4'],['Tipo 1','tipo-1']]},
- {t:'Simple efecto vertical y presión mínima',teo:'Presión mínima para completar la carrera.',pra:'f5 masa máxima que levanta, d5 presión mínima para unas fuerzas.',rec:[['Tipo 1','tipo-1'],['Tipo 3','tipo-3']]},
- {t:'Consumo por ciclo',teo:'Volumen de aire por ciclo: S·L en simple efecto y (S + S′)·L en doble efecto. Caudal Q = n·V.',pra:'q1 consumo de un simple efecto, q2 doble efecto por ciclo, minuto y hora.',rec:[['Teoría 5','teoria-5'],['Tipo 2','tipo-2']]},
- {t:'Condiciones normales y de trabajo',teo:'Aire comprimido frente a aire libre: factor (p + 1) con presión absoluta.',pra:'q3 ciclos a partir del consumo horario, q4 ciclos por minuto, estilo PAU k9.',rec:[['Teoría 6','teoria-6'],['Tipo 2','tipo-2']]},
- {t:'Tiempos, velocidades y cadencia',teo:'Cadencia n = 60/tciclo, velocidad del vástago y tiempo de carrera.',pra:'q5 tiempos de carrera, velocidades y consumo; q6 ahorro de aire; estilo PAU k6.',rec:[['Tipo 2','tipo-2']]},
- {t:'Dimensionado del cilindro',teo:'Despejar el diámetro para una fuerza; diámetros normalizados: se elige el superior y se comprueba.',pra:'d1 diámetro para una fuerza de avance, d2 simple efecto con muelle, estilo PAU k2.',rec:[['Teoría 7','teoria-7'],['Tipo 3','tipo-3']]},
- {t:'Dimensionado avanzado',teo:'Carrera a partir del caudal; factor de carga en cilindros verticales.',pra:'d3 carrera a partir del caudal, d4 diseño desde el volumen de aire, d7 cilindro vertical, estilo PAU k4.',rec:[['Tipo 3','tipo-3']]},
- {t:'Problemas completos',teo:'',pra:'o1 doble efecto: fuerzas y caudal; o2 simple efecto: fuerza final y consumo; estilo PAU k1.',rec:[['Tipo 4','tipo-4']]},
- {t:'Varios cilindros y caudal total',teo:'Caudal total de una instalación y condición del compresor (presión y caudal), solo como cálculo.',pra:'o3 instalación con varios cilindros, o5 cadencia máxima con un compresor dado.',rec:[['Tipo 4','tipo-4']]},
- {t:'Trabajo y potencia',teo:'Trabajo W = F·L y potencia P = W·n/60.',pra:'o4 trabajo, potencia y consumo; estilo PAU k8 prensa grande.',rec:[['Tipo 4','tipo-4']]},
- {t:'Relación de ejercicios',teo:'',pra:'Relación mixta de fuerzas, consumo y dimensionado generada en la app. Trabajo individual y corrección.',rec:[['Relación','relacion']]},
- {t:'Repaso y simulacro',teo:'Repaso del formulario.',pra:'Simulacro PAU de la app en condiciones de examen. Corrección en común.',rec:[['Problemas','problemas'],['Formulario','teoria-apuntes']]},
+ {t:'Presión y fuerza en un cilindro',teo:'p = F/S y unidades (1 bar = 10⁵ Pa). Presión manométrica y absoluta. Las partes del cilindro (émbolo, vástago, cámaras) se explican sobre el primer problema.',pra:'Cambios de unidades de presión y cálculo de la fuerza de un cilindro ideal comparando dos diámetros.',rec:[['Teoría: la presión','teoria-1'],['Teoría: superficies y fuerzas','teoria-3'],['Problemas de fuerzas','tipo-1']]},
+ {t:'Doble efecto: fuerza de avance y de retroceso',teo:'Superficie del émbolo S = π·D²/4 y de la corona S′ = π·(D² − d²)/4. Por eso el retroceso empuja menos que el avance.',pra:'Calculamos las fuerzas de avance y de retroceso de un cilindro de doble efecto y su volumen por ciclo, como en la PAU.',rec:[['Teoría: superficies y fuerzas','teoria-3'],['Problemas de fuerzas','tipo-1']]},
+ {t:'Rozamiento y rendimiento',teo:'Fuerza real F = η·p·S. El rozamiento puede venir como porcentaje de la fuerza teórica o como rendimiento.',pra:'Calculamos fuerzas reales con rozamiento, la presión necesaria para que el retroceso iguale al avance y un cilindro pequeño trabajando a alta presión.',rec:[['Problemas de fuerzas','tipo-1']]},
+ {t:'Simple efecto con muelle',teo:'El muelle hace una fuerza Fm = F₀ + k·x. La fuerza útil es F = p·S − Frozamiento − Fm y es mínima al final de la carrera.',pra:'Calculamos la fuerza útil de un cilindro de simple efecto al principio y al final de la carrera, con el muelle y el rozamiento.',rec:[['Teoría: el simple efecto y el muelle','teoria-4'],['Problemas de fuerzas','tipo-1']]},
+ {t:'Simple efecto vertical y presión mínima',teo:'Presión mínima para que el cilindro complete la carrera: p = (F₀ + k·L)/(η·S).',pra:'Calculamos la masa máxima que levanta un cilindro vertical y la presión mínima para conseguir unas fuerzas dadas.',rec:[['Problemas de fuerzas','tipo-1'],['Problemas de dimensionado','tipo-3']]},
+ {t:'Consumo de aire por ciclo',teo:'Volumen de aire por ciclo: V = S·L en simple efecto y V = (S + S′)·L en doble efecto. Caudal Q = n·V, con n en ciclos por minuto.',pra:'Calculamos el consumo de un simple efecto y de un doble efecto por ciclo, por minuto y por hora.',rec:[['Teoría: consumo de aire','teoria-5'],['Problemas de consumo','tipo-2']]},
+ {t:'Condiciones normales y de trabajo',teo:'El aire del cilindro está comprimido; para pasarlo a aire libre (condiciones normales) se multiplica por (p + 1), con p en bar manométricos.',pra:'Calculamos el número de ciclos a partir de un consumo horario y los ciclos por minuto, pasando de condiciones de trabajo a normales y al revés.',rec:[['Teoría: condiciones normales','teoria-6'],['Problemas de consumo','tipo-2']]},
+ {t:'Tiempos, velocidades y cadencia',teo:'Cadencia n = 60/tciclo, velocidad del vástago v = L/t y tiempo de cada carrera.',pra:'Calculamos tiempos de carrera, velocidades y consumo de un cilindro, y cuánto aire se ahorra bajando la presión.',rec:[['Problemas de consumo','tipo-2']]},
+ {t:'Dimensionado del cilindro',teo:'Despejamos el diámetro a partir de la fuerza: S = F/(η·p) y D = √(4·S/π). Se elige el diámetro normalizado inmediatamente superior y se comprueba.',pra:'Calculamos el diámetro de un cilindro para una fuerza de avance, el de un simple efecto con muelle y el diámetro a partir del trabajo, como en la PAU.',rec:[['Teoría: dimensionado','teoria-7'],['Problemas de dimensionado','tipo-3']]},
+ {t:'Dimensionado avanzado',teo:'Carrera a partir del caudal y factor de carga en cilindros verticales.',pra:'Calculamos la carrera a partir del caudal, diseñamos un cilindro a partir del volumen de aire por ciclo y dimensionamos un cilindro vertical.',rec:[['Problemas de dimensionado','tipo-3']]},
+ {t:'Problemas completos',teo:'',pra:'Problemas que juntan fuerzas, consumo y caudal en un mismo cilindro, de doble y de simple efecto, al estilo de la PAU.',rec:[['Problemas completos','tipo-4']]},
+ {t:'Varios cilindros y caudal total',teo:'El caudal total es la suma de los consumos; el compresor debe dar al menos esa presión y ese caudal (solo como cálculo).',pra:'Calculamos el caudal total de una instalación con varios cilindros y la cadencia máxima que permite un compresor dado.',rec:[['Problemas completos','tipo-4']]},
+ {t:'Trabajo y potencia',teo:'Trabajo W = F·L y potencia P = W·n/60.',pra:'Calculamos el trabajo, la potencia y el consumo de un cilindro de doble efecto y de una prensa grande.',rec:[['Problemas completos','tipo-4']]},
+ {t:'Relación de ejercicios',teo:'',pra:'Relación con problemas de fuerzas, consumo y dimensionado preparada con la app. Los resuelven individualmente y los corregimos en común.',rec:[['Relación de ejercicios','relacion']]},
+ {t:'Repaso y simulacro',teo:'Repaso del formulario.',pra:'Simulacro tipo PAU de la app en condiciones de examen y corrección en común.',rec:[['Problemas','problemas'],['Formulario','teoria-apuntes']]},
  {t:'Examen de la unidad 3',teo:'',pra:'Dos problemas: fuerzas y consumo de un cilindro, y dimensionado.',rec:[]}]}
 };
 const planOf=s=>s&&PLAN[s.u]&&(s.t==='c'||s.t==='x')?PLAN[s.u].s[s.i-1]:null;
@@ -350,7 +360,7 @@ function render(){
  const A=D(2026,9,1),Z=D(2027,6,30),span=Z-A,pc=d=>((d-A)/span*100).toFixed(3)+'%',wd=(a,b)=>(((b-a)+864e5)/span*100).toFixed(3)+'%';
  let r='<div class="tri">'+[['1.er trimestre',START],['2.º trimestre',T2S],['3.er trimestre',T3S],['Fin 2.º Bach',END]].map(([l,d])=>'<span style="left:'+pc(d)+'">'+l+'</span>').join('')+'</div><div class="trk">';
  r+=[[D(2026,12,23),D(2027,1,6)],[D(2027,3,21),D(2027,3,29)],[add(END,1),D(2027,6,30)]].map(([a,b])=>'<div class="hol" style="left:'+pc(a)+';width:'+wd(a,b)+'"></div>').join('');
- r+=info.filter(u=>u.id&&u.a).map(u=>'<div class="seg" title="U'+u.id+' '+u.n+'" style="left:'+pc(u.a)+';width:'+wd(u.a,u.z)+';background:'+css(u.c)+'">'+u.id+'</div>').join('');
+ r+=info.filter(u=>u.id&&u.a).map(u=>'<button type="button" class="seg" data-u="'+u.id+'" title="U'+u.id+' '+esc(u.n)+': ver las sesiones" style="left:'+pc(u.a)+';width:'+wd(u.a,u.z)+';background:'+css(u.c)+'">'+u.id+'</button>').join('');
  r+=info.filter(u=>u.ex).map(u=>'<div class="ex" title="Examen U'+u.id+': '+f(u.ex)+'" style="left:'+pc(add(u.ex,.5))+'"></div>').join('')+'</div><div class="mon">';
  for(let i=0;i<10;i++){const d=D(2026,9+i,1);r+='<span style="left:'+pc(d)+'">'+MES[d.getMonth()].slice(0,3)+'</span>'}
  $('rib').innerHTML=r+'</div>';
@@ -407,8 +417,8 @@ function renderPlan(){
  let o='';
  for(const u of Object.keys(PLAN).map(Number)){
   const ks={};for(const [k,x] of P.map)if(x.u===u&&(x.t==='c'||x.t==='x'))ks[x.i]=k;
-  o+='<div class="wrap"><h2>Diario de trabajo · U'+u+' '+esc(U[u].n)+'</h2><p class="note" style="margin-top:-6px">Propuesta sesión a sesión con la app isoLab. '+esc(PLAN[u].nota||'')+' Pulsa una fecha para abrir el día.</p><div class="scroll"><table class="stack dtab"><thead><tr><th>Sesión</th><th>Fecha</th><th>Teoría necesaria</th><th>Problemas</th><th>App</th></tr></thead><tbody>'+
-  PLAN[u].s.map((p,i)=>{const k=ks[i+1];return '<tr class="'+(k&&k<TK?'past':'')+'"><td class="k" data-l="Sesión">S'+(i+1)+'</td><td class="d" data-l="Fecha">'+(k?'<a href="#" data-k="'+k+'">'+f(PD(k))+'</a>':'—')+'</td><td data-l="Teoría"><span class="ttl">'+esc(p.t)+'</span>'+esc(p.teo)+'</td><td data-l="Práctica">'+esc(p.pra)+'</td><td data-l="App">'+recL(u,p.rec)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+  o+='<div class="wrap"><h2>Diario de trabajo · U'+u+' '+esc(U[u].n)+'</h2><p class="note" style="margin-top:-6px">Propuesta sesión a sesión con la app isoLab. '+esc(PLAN[u].nota||'')+' Pulsa una fecha para abrir el día.</p><div class="scroll"><table class="stack dtab"><thead><tr><th>Sesión</th><th>Fecha</th><th>Teoría necesaria</th><th>En clase</th><th>App</th></tr></thead><tbody>'+
+  PLAN[u].s.map((p,i)=>{const k=ks[i+1];return '<tr class="'+(k&&k<TK?'past':'')+'"><td class="k" data-l="Sesión">S'+(i+1)+'</td><td class="d" data-l="Fecha">'+(k?'<a href="#" data-k="'+k+'">'+f(PD(k))+'</a>':'—')+'</td><td data-l="Teoría"><span class="ttl">'+esc(p.t)+'</span>'+esc(p.teo)+'</td><td data-l="En clase">'+esc(p.pra)+'</td><td data-l="App">'+recL(u,p.rec)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
  }
  $('diarios').innerHTML=o;
 }
@@ -428,6 +438,16 @@ function renderJSON(){const t=$('json');if(document.activeElement!==t)t.value=JS
 let cur=null;
 function openDay(k){cur=k;sheet();$('ov').classList.add('open');setTimeout(()=>$('sh-x')?.focus(),50)}
 function closeDay(){cur=null;$('ov').classList.remove('open')}
+function openUnit(u){
+ cur=null;const pl=PLAN[u];const ks={},ex=P.exam[u];
+ for(const [k,x] of P.map)if(x.u===u&&(x.t==='c'||x.t==='x'))ks[x.i]=k;
+ let o='<button class="x" id="sh-x" type="button" aria-label="Cerrar">×</button><h3 id="sh-t">U'+u+' · '+esc(U[u].n)+'</h3><p class="sub"><span class="sw" style="background:'+css(U[u].c)+'"></span>'+(ks[1]?f(PD(ks[1]))+' – '+f(PD(ks[16]||ks[1])):'')+(ex?' · examen '+f(PD(ex)):'')+'</p>';
+ if(pl&&pl.nota)o+='<p style="color:var(--mut);margin:0 0 8px">'+esc(pl.nota)+'</p>';
+ o+='<ul class="us">';
+ for(let i=1;i<=16;i++){const k=ks[i],p=pl&&pl.s[i-1];
+  o+='<li><div class="hd2"><b>S'+i+'</b>'+(k?'<button type="button" class="dk" data-k="'+k+'">'+f(PD(k))+'</button>':'<span style="color:var(--mut)">sin fecha</span>')+(p?'<b>'+esc(p.t)+'</b>':'')+'</div>'+(p?(p.teo?'<p><b>Teoría necesaria.</b> '+esc(p.teo)+'</p>':'')+'<p><b>En clase.</b> '+esc(p.pra)+'</p>'+(p.rec.length?'<p>'+recL(u,p.rec)+'</p>':''):'<p style="color:var(--mut)">Propuesta pendiente.</p>')+'</li>'}
+ $('sheet').innerHTML=o+'</ul>';$('ov').classList.add('open');setTimeout(()=>$('sh-x')?.focus(),50);
+}
 function sheet(){
  const k=cur;if(!k)return;const dt=PD(k),w=dt.getDay(),h=H.get(k),v=dias[k]||{},s=P.map.get(k),slot=P.slots.has(k),xu=P.examAt.get(k);
  let sub='';
@@ -438,7 +458,7 @@ function sheet(){
  else sub=slot?'Clase':'Sin clase de TeI II';
  let o='<button class="x" id="sh-x" type="button" aria-label="Cerrar">×</button><h3 id="sh-t">'+fl(dt)+'</h3><p class="sub">'+sub+'</p><div class="saved"></div>';
  const pl=planOf(s);
- if(pl&&!(v.perdida&&slot))o+='<section><h4>Propuesta de sesión</h4><div class="plan" style="--uc:'+css(U[s.u].c)+'"><p><b>'+esc(pl.t)+'</b></p>'+(pl.teo?'<p><b>Teoría necesaria.</b> '+esc(pl.teo)+'</p>':'')+'<p><b>Práctica.</b> '+esc(pl.pra)+'</p>'+(pl.rec.length?'<p>'+recL(s.u,pl.rec)+'</p>':'')+'</div>'+(slot?'<div class="row" style="margin-top:8px"><button class="btn" type="button" data-act="plan2dia">Pasar al diario</button></div>':'')+'</section>';
+ if(pl&&!(v.perdida&&slot))o+='<section><h4>Propuesta de sesión</h4><div class="plan" style="--uc:'+css(U[s.u].c)+'"><p><b>'+esc(pl.t)+'</b></p>'+(pl.teo?'<p><b>Teoría necesaria.</b> '+esc(pl.teo)+'</p>':'')+'<p><b>En clase.</b> '+esc(pl.pra)+'</p>'+(pl.rec.length?'<p>'+recL(s.u,pl.rec)+'</p>':'')+'</div>'+(slot?'<div class="row" style="margin-top:8px"><button class="btn" type="button" data-act="plan2dia">Pasar al diario</button></div>':'')+'</section>';
  if(slot&&!(v.perdida)){
   const di=v.diario||{};
   o+='<section><h4>Diario de la sesión</h4><div class="seg3" role="group" aria-label="Estado de la sesión">'+Object.entries(EST).map(([id,e])=>'<button type="button" data-est="'+id+'" aria-pressed="'+(di.estado===id)+'" style="--bc:'+css(e.c)+'">'+e.l+'</button>').join('')+'</div><textarea id="sh-dia" rows="4" placeholder="Qué se ha hecho, por dónde vamos, qué queda pendiente…">'+esc(di.texto)+'</textarea></section>';
@@ -463,10 +483,11 @@ function change(k,msg,undo){save(k);render();sheet();if(msg)toast(msg,undo)}
 $('sheet').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const k=cur;
  if(b.id==='sh-x')return closeDay();
+ if(b.classList.contains('dk')){openDay(b.dataset.k);return}
  if(b.dataset.est){const d=day(k);d.diario.estado=d.diario.estado===b.dataset.est?'':b.dataset.est;return change(k)}
  if(b.dataset.del){const d=day(k),i=d.ev.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const [r]=d.ev.splice(i,1);return change(k,'Anotación quitada',()=>{day(k).ev.splice(i,0,r);change(k)})}
  const a=b.dataset.act,u=+b.dataset.u;
- if(a==='plan2dia'){const pl=planOf(P.map.get(k));if(!pl)return;const d=day(k),txt=pl.t+(pl.teo?'\nTeoría: '+pl.teo:'')+'\nPráctica: '+pl.pra;const prev=d.diario.texto;d.diario.texto=prev?prev+'\n\n'+txt:txt;return change(k,'Propuesta copiada al diario',()=>{day(k).diario.texto=prev;change(k)})}
+ if(a==='plan2dia'){const pl=planOf(P.map.get(k));if(!pl)return;const d=day(k),txt=pl.t+(pl.teo?'\nTeoría: '+pl.teo:'')+'\nEn clase: '+pl.pra;const prev=d.diario.texto;d.diario.texto=prev?prev+'\n\n'+txt:txt;return change(k,'Propuesta copiada al diario',()=>{day(k).diario.texto=prev;change(k)})}
  if(a==='exdel'){const prev=cfg.ex[u];cfg.ex[u]='none';save('cfg');return change(k,'Examen de U'+u+' quitado',()=>{cfg.ex[u]=prev;save('cfg');change(k)})}
  if(a==='exauto'){cfg.ex[u]='auto';save('cfg');return change(k)}
  if(a==='exset'){const nu=+$('sh-exu').value,prev=cfg.ex[nu],old=P.examAt.get(k);cfg.ex[nu]=k;save('cfg');return change(k,'Examen de U'+nu+' en '+f(PD(k)),()=>{cfg.ex[nu]=prev;save('cfg');change(k)})}
@@ -479,6 +500,7 @@ $('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sh-
 $('scrim').addEventListener('click',closeDay);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeDay()});
 $('months').addEventListener('click',e=>{const b=e.target.closest('.c[data-k]');if(b)openDay(b.dataset.k)});
+$('rib').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(+b.dataset.u)});
 $('diarios').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){e.preventDefault();openDay(b.dataset.k)}});
 $('agenda').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openDay(b.dataset.k)});
 $('undo').addEventListener('click',()=>{const fn=undoFn;$('toast').style.display='none';undoFn=null;if(fn)fn()});
