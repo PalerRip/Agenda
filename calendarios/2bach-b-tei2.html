@@ -525,7 +525,12 @@ function downloadUnit(u){
  let b='<h1>U'+u+' · '+e(U[u].n)+'</h1><p class="m">'+e(GRUPO.curso)+' · '+e(GRUPO.materia)+(ks[1]?' · del '+f(PD(ks[1]))+' al '+f(PD(ks[16]||ks[1])):'')+(ex?' · examen '+f(PD(ex)):'')+'</p>'+(pl.nota?'<p>'+e(pl.nota)+'</p>':'');
  pl.s.forEach((p,i)=>{const k=ks[i+1];b+='<section><h2>Sesión '+(i+1)+(k?' · '+f(PD(k)):'')+' — '+e(p.t)+'</h2>'+(p.teo?'<p><b>Teoría necesaria.</b> '+e(p.teo)+'</p>':'')+'<p><b>En clase</b></p>'+praL(p.pra)+(p.rec.length?'<p class="m">App: '+p.rec.map(([l,h])=>'<a href="'+APP+pl.app+'/#'+h+'">'+e(l)+'</a>').join(' · ')+'</p>':'')+'</section>'});
  const html='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>U'+u+' '+e(U[u].n)+' · propuesta de sesiones</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;line-height:1.5;color:#1d2a24}h1{border-bottom:6px solid '+U[u].c+';padding-bottom:6px}h2{font-size:17px;margin:0 0 6px}section{border-top:1px solid #ddd;padding:12px 0;break-inside:avoid}.m{color:#5c6b64;font-size:14px}ul{margin:4px 0 8px}a{color:#1f6b4f}</style></head><body>'+b+'</body></html>';
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='U'+u+' '+U[u].n.replace(/[^\wáéíóúñÁÉÍÓÚÑ .-]/g,'')+' - propuesta de sesiones.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
+ const fn='U'+u+' '+U[u].n.replace(/[^\wáéíóúñÁÉÍÓÚÑ .-]/g,'')+' - propuesta de sesiones.html';
+ if(window.claude&&claude.use){claude.use('downloads').then(d=>d?d.save({filename:fn,data:html}):blobDl(fn,html)).catch(er=>{if(er&&er.code!=='declined')blobDl(fn,html)});return}
+ blobDl(fn,html);
+}
+function blobDl(fn,html){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 function sheet(){
  const k=cur;if(!k)return;const dt=PD(k),w=dt.getDay(),h=H.get(k),v=dias[k]||{},s=P.map.get(k),slot=P.slots.has(k),xu=P.examAt.get(k);
