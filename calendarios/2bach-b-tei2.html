@@ -15,7 +15,7 @@
    TYPE Figtree 800 + Figtree
    LAYOUT band title + ribbon; units table; month grids 3-4 across (weekends narrow); agenda; side sheet for a day */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12161a);--ink:light-dark(#16201b,#e9eeeb);--mut:light-dark(#68736d,#97a29c);--faint:light-dark(#b9c2bd,#4b5550);--line:light-dark(#dde3df,#2a3230);--soft:light-dark(#f1f4f2,#1b2125);--green:#0b6e3f;--gtint:light-dark(#e3f1e9,#16301f);--red:light-dark(#c81e1e,#ff7070);--redbg:light-dark(#fde8e8,#3a1d1f);
---u0:#8a948f;--u1:#f2bd2c;--u2:#f08c3c;--u3:#43ade0;--u4:#9278ee;--u5:#e8649a;--u6:#d9453d;--u7:#1f9e8f;--ur:#7d8a84;
+--u0:#8a948f;--u1:#ffd95a;--u2:#ff9e7a;--u3:#4fc3f7;--u4:#9fa8ff;--u5:#f48fb1;--u6:#81c784;--u7:#4dd0c4;--ur:#7d8a84;
 --ok:#1f9e5a;--part:#e0a100;--no:#d9453d;--t-entrega:light-dark(#16201b,#e9eeeb);--t-gi:#9278ee;--t-act:#f08c3c;--t-nota:#43ade0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -72,6 +72,12 @@ td.d{white-space:nowrap}
 .months.big .dots{display:none}
 .months.big .det{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:400;line-height:1.25;text-align:left;width:100%}
 .det b{font-weight:800}
+.det .pt{font-weight:600;color:var(--ink)}
+.plan{background:color-mix(in srgb,var(--uc) 14%,var(--bg));border-left:5px solid var(--uc);padding:10px 12px;border-radius:0 8px 8px 0}
+.plan p{margin:0 0 8px}.plan p:last-child{margin:0}
+.plan a,.dtab a{color:var(--green);font-weight:600;white-space:nowrap}
+.dtab td{font-size:15px}.dtab td.k{white-space:nowrap;font-weight:800}.dtab tr.past td{opacity:.6}
+.dtab .ttl{font-weight:800;display:block}
 .chips{position:absolute;top:5px;right:6px;display:flex;gap:3px}
 .chips b{font-size:13px;font-weight:800;line-height:1;padding:3px 5px;border-radius:4px;background:#fff;color:#111;box-shadow:0 0 0 1px #0002}
 .chips .cs{background:#111;color:#fff}
@@ -96,9 +102,9 @@ td.d{white-space:nowrap}
 .c.we{border:0;color:var(--faint);aspect-ratio:auto;align-items:center;justify-content:flex-start;padding-top:5px}
 .c.out{border-color:transparent;color:var(--faint)}
 .c.fe{background:var(--redbg);border-color:transparent;color:var(--red);font-weight:800}
-.c.cl{background:color-mix(in srgb,var(--uc) 45%,var(--bg));border-color:transparent;font-weight:600}
+.c.cl{background:color-mix(in srgb,var(--uc) 22%,var(--bg));border-color:transparent;border-left:5px solid var(--uc);font-weight:600}
 .c.xm{background:var(--uc);color:#111;font-weight:800;border:2px solid var(--ink)}
-.c.rc{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--uc) 55%,var(--bg)) 0 5px,var(--bg) 5px 10px);border-color:transparent;font-weight:600}
+.c.rc{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--uc) 40%,var(--bg)) 0 5px,var(--bg) 5px 10px);border-color:transparent;border-left:5px solid var(--uc);font-weight:600}
 .c.lost{background:repeating-linear-gradient(45deg,var(--redbg) 0 5px,var(--bg) 5px 10px);border:1px dashed var(--red);color:var(--red)}
 .c .s{font-size:12px;font-weight:800;align-self:flex-end;background:color-mix(in srgb,var(--bg) 70%,transparent);border-radius:3px;padding:0 3px}
 .c.xm .s{background:none}
@@ -170,6 +176,8 @@ footer{border-top:1px solid var(--line)}
 <div class="scroll"><table class="stack"><thead><tr><th>Unidad</th><th>Saberes · CE</th><th>Inicio</th><th>Fin</th><th>Examen</th><th style="text-align:right">Sesiones</th><th>Trim.</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
+<section class="band" style="padding-top:0" id="diarios"></section>
+
 <section class="band" style="padding-top:0"><div class="wrap">
 <div class="mhead"><h2>Calendario mes a mes</h2><button class="btn" id="hoy" type="button">Ir a hoy</button></div>
 <div class="tabs scroll" id="tabs" role="group" aria-label="Vista del calendario"></div>
@@ -199,7 +207,7 @@ const U=[
  {id:0,n:'Presentación',s:1,c:'--u0'},
  {id:1,n:'Materiales y ensayos',b:'B',ce:'CE 2.1',s:16,c:'--u1'},
  {id:2,n:'Resolución de estructuras',b:'C',ce:'CE 4.1',s:16,c:'--u2'},
- {id:3,n:'Neumática e hidráulica',b:'C',ce:'CE 4.3 · 3.1 · 1.1',s:16,c:'--u3'},
+ {id:3,n:'Neumática',b:'C',ce:'CE 4.3 · 3.1 · 1.1',s:16,c:'--u3'},
  {id:4,n:'Circuitos digitales combinacionales',b:'D',ce:'CE 4.5 · 1.2',s:16,c:'--u4'},
  {id:5,n:'Circuitos de corriente alterna',b:'D',ce:'CE 4.4 · 1.3',s:16,c:'--u5'},
  {id:6,n:'Máquinas y motores térmicos. Circuitos frigoríficos',b:'C',ce:'CE 4.2 · 2.2 · 6.1',s:16,c:'--u6'},
@@ -266,6 +274,28 @@ function plan(){
  return {END,slots:new Set(slots),days,map,need,exam,auto,examAt};
 }
 let P;
+
+const APP='https://palerrip.github.io/isolab-apps/apps/';
+const PLAN={3:{app:'fluidos',nota:'Solo neumática este curso.',s:[
+ {t:'La instalación neumática y la presión',teo:'Presentación de la unidad. Del compresor al cilindro: compresor, depósito, unidad de mantenimiento, válvula y cilindro. Presión p = F/S, unidades (bar, Pa, kPa, MPa), presión manométrica y absoluta, valores reales de una red.',pra:'Conversiones de unidades y fuerzas sencillas con p = F/S. Manómetro interactivo en la pizarra.',rec:[['Teoría 1','teoria-1']]},
+ {t:'El cilindro: simple y doble efecto',teo:'Partes del cilindro (camisa, émbolo, vástago, culatas y juntas). Simple frente a doble efecto: qué cámara se llena en cada carrera. Ciclo, carrera L y cadencia n.',pra:'Identificar el tipo de cilindro y sus cámaras en esquemas; preguntas cortas de definición tipo PAU.',rec:[['Teoría 2','teoria-2']]},
+ {t:'Superficies y fuerzas',teo:'Superficie del émbolo S y de la corona S′. Fuerza teórica, rozamiento y rendimiento: F = η·p·S. Por qué el retroceso es más débil. Errores frecuentes con las unidades.',pra:'Problemas tipo 1: f1 avance y retroceso con rozamiento, f2 relación de diámetros y fuerzas, f6 presión para igualar retroceso y avance.',rec:[['Teoría 3','teoria-3'],['Tipo 1','tipo-1']]},
+ {t:'El simple efecto y el muelle',teo:'Ley de Hooke Fm = F0 + k·x, precarga, fuerza útil al final de la carrera y presión mínima.',pra:'f3 y f4 (muelle y rozamiento), f5 simple efecto vertical. Estilo PAU k3: fuerza al inicio y al final con muelle.',rec:[['Teoría 4','teoria-4'],['Tipo 1','tipo-1']]},
+ {t:'Consumo de aire',teo:'Volumen por ciclo en simple y doble efecto, caudal Q = n·V y cadencia. Consumo por carrera frente a consumo por ciclo.',pra:'Problemas tipo 2: q1 consumo de un simple efecto, q2 doble efecto por ciclo, por minuto y por hora.',rec:[['Teoría 5','teoria-5'],['Tipo 2','tipo-2']]},
+ {t:'Boyle-Mariotte y condiciones normales',teo:'p1·V1 = p2·V2 con presión absoluta. Condiciones de trabajo y condiciones normales (aire libre): el factor (p + 1) y cuándo se aplica.',pra:'q3 ciclos a partir del consumo horario, q4 ciclos por minuto, q5 tiempos, velocidades y consumo. Estilo PAU k5.',rec:[['Teoría 6','teoria-6'],['Teoría 6.1','teoria-61'],['Tipo 2','tipo-2']]},
+ {t:'Dimensionado de cilindros',teo:'Problemas inversos: qué despejar (D, p, L o n). Diámetros normalizados ISO y factor de carga: se elige el superior y se comprueba.',pra:'Problemas tipo 3: d1 diámetro para una fuerza, d2 simple efecto con muelle, d5 presión mínima, d6 cilindro de catálogo. Estilo PAU k2 y k4.',rec:[['Teoría 7','teoria-7'],['Tipo 3','tipo-3']]},
+ {t:'Compresores, trabajo y potencia',teo:'Selección del compresor: presión y caudal, gráficas caudal–presión. Visión general de trabajo W = F·L, potencia media y coste del aire, sin profundizar.',pra:'o3 instalación con varios cilindros, o5 cadencia máxima con un compresor, o4 trabajo y potencia. Estilo PAU k1.',rec:[['Teoría 8','teoria-8'],['Teoría 9','teoria-9'],['Tipo 4','tipo-4']]},
+ {t:'Método y problemas completos',teo:'Receta por tipo de problema: antes de calcular y cómo comprobar el resultado. Formulario completo.',pra:'Problemas completos o1 y o2; estilo PAU k6, k8 y k9. Se reparte la relación de cálculo generada en la app.',rec:[['Método','teoria-10'],['Formulario','teoria-apuntes'],['Relación','relacion']]},
+ {t:'Simbología y válvulas',teo:'Símbolos ISO 1219: producción y tratamiento del aire, actuadores, válvulas, accionamientos y conducciones. Válvulas: vías, posiciones, accionamientos y numeración (1, 2, 3, 4, 5, 12, 14).',pra:'Construir válvulas en Nomenclatura (3/2 NC, 3/2 NA, 4/2, 5/2) y cuestionario «Pon a prueba».',rec:[['Circuitos','circuitos']]},
+ {t:'Primeros circuitos',teo:'Mando directo e indirecto. Regulación de velocidad con estranguladora antirretorno. Memoria con válvula pilotada.',pra:'Circuitos guiados n1 a n4: simulación, análisis por pasos y explicación oral de un alumno o alumna.',rec:[['Circuitos','circuitos']]},
+ {t:'Funciones O e Y. Describir un circuito',teo:'Función O (selectora) y función Y (seguridad a dos manos). Retroceso automático con final de carrera. Cómo describir un circuito: identificación, reposo, funcionamiento y diagrama espacio-fase.',pra:'Circuitos n5 a n7 y tutorial «Cómo describir un circuito». Cada alumno redacta la descripción de n6.',rec:[['Circuitos','circuitos']]},
+ {t:'Ciclo continuo y temporización',teo:'Ciclo continuo con marcha/paro y retroceso temporizado. Nomenclatura ISO 1219-2 (1A1, 1V1, 1S1).',pra:'n8 y n9; circuitos PAU p1 a p4: Y directa, prensa a dos manos, dos puntos de mando, pedal con retroceso lento.',rec:[['Circuitos','circuitos']]},
+ {t:'Circuitos tipo PAU',teo:'Lectura de esquemas de examen: función de cada componente y secuencia de movimientos.',pra:'PAU p5, p6, p9, p14, p16 y p18 descritos por escrito y comparados con la respuesta modelo. Ampliación: dos cilindros (p10).',rec:[['Circuitos','circuitos']]},
+ {t:'Repaso y simulacro',teo:'Repaso del formulario y resolución de dudas.',pra:'Simulacro PAU de cálculo de la app y un circuito PAU para describir, en condiciones de examen. Corrección en común.',rec:[['Problemas','problemas'],['Circuitos','circuitos'],['Formulario','teoria-apuntes']]},
+ {t:'Examen de la unidad 3',teo:'',pra:'Un problema de cálculo (fuerzas, consumo, dimensionado o compresor) y la descripción de un circuito neumático.',rec:[]}
+]}};
+const planOf=s=>s&&PLAN[s.u]&&(s.t==='c'||s.t==='x')?PLAN[s.u].s[s.i-1]:null;
+const recL=(u,r)=>r.map(([l,h])=>'<a href="'+APP+PLAN[u].app+'/#'+h+'" target="_blank" rel="noopener">'+esc(l)+'</a>').join(' · ');
 const MONTHS=[];for(let i=0;i<10;i++){const d=D(2026,9+i,1);MONTHS.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
 let view='all';try{const v=localStorage.getItem(LS+':vista');if(v==='all'||MONTHS.includes(v))view=v}catch(e){}
 function setView(v){view=v;try{localStorage.setItem(LS+':vista',v)}catch(e){}render();$('tabs').scrollIntoView({block:'nearest'})}
@@ -294,7 +324,7 @@ function render(){
  $('tb').innerHTML=info.map(u=>'<tr><td data-l="Unidad"><span class="sw" style="background:'+css(u.c)+'"></span><b>'+(u.id?'U'+u.id+' ':'')+'</b>'+u.n+'</td><td data-l="Saberes · CE">'+(u.b?'Bloque '+u.b+' · '+u.ce:'')+'</td><td class="d" data-l="Inicio">'+(u.a?f(u.a):'—')+'</td><td class="d" data-l="Fin">'+(u.z?f(u.z):'—')+'</td><td class="d exd" data-l="Examen">'+(u.id?(u.ex?f(u.ex)+(u.mv?'<span class="tag">movido</span>':''):'<span class="tag">sin examen</span>'):'—')+'</td><td class="n" data-l="Sesiones">'+u.k+(u.id?' / '+u.s:'')+'</td><td data-l="Trim.">'+tri(u.ex||u.a)+'</td></tr>').join('');
  // legend
  const strip=c=>'repeating-linear-gradient(135deg,color-mix(in srgb,'+c+' 55%,var(--bg)) 0 5px,var(--bg) 5px 10px)';
- $('leg').innerHTML='<span><i style="background:color-mix(in srgb,var(--u1) 45%,var(--bg))">s5</i>Sesión 5 de la unidad</span><span><i style="background:var(--u1);border:2px solid var(--ink);color:#111">EX</i>Examen</span><span><i style="background:'+strip('var(--u1)')+'">C</i>Corrección</span><span><i style="background:'+strip('var(--ur)')+'">R</i>Repaso</span><span><i style="background:repeating-linear-gradient(45deg,var(--redbg) 0 5px,var(--bg) 5px 10px);border:1px dashed var(--red);color:var(--red)">✕</i>Sesión perdida</span><span><i style="background:var(--redbg);color:var(--red)">9</i>Festivo</span><span><i style="border:1px solid var(--line)">7</i>Sin clase de TeI II</span>'+Object.values(TIPOS).map(t=>'<span><i style="border:1px solid var(--line)"><b style="position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:'+(t.sq?'1px':'50%')+';background:'+css(t.c)+'"></b></i>'+t.l+'</span>').join('')+Object.values(EST).map(e=>'<span><i style="border:1px solid var(--line)"><b style="position:absolute;left:3px;right:3px;bottom:-1px;height:4px;border-radius:2px;background:'+css(e.c)+'"></b></i>Diario: '+e.l.toLowerCase()+'</span>').join('');
+ $('leg').innerHTML='<span><i style="background:color-mix(in srgb,var(--u1) 22%,var(--bg));border-left:5px solid var(--u1)">s5</i>Sesión 5 de la unidad</span><span><i style="background:var(--u1);border:2px solid var(--ink);color:#111">EX</i>Examen</span><span><i style="background:'+strip('var(--u1)')+'">C</i>Corrección</span><span><i style="background:'+strip('var(--ur)')+'">R</i>Repaso</span><span><i style="background:repeating-linear-gradient(45deg,var(--redbg) 0 5px,var(--bg) 5px 10px);border:1px dashed var(--red);color:var(--red)">✕</i>Sesión perdida</span><span><i style="background:var(--redbg);color:var(--red)">9</i>Festivo</span><span><i style="border:1px solid var(--line)">7</i>Sin clase de TeI II</span>'+Object.values(TIPOS).map(t=>'<span><i style="border:1px solid var(--line)"><b style="position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:'+(t.sq?'1px':'50%')+';background:'+css(t.c)+'"></b></i>'+t.l+'</span>').join('')+Object.values(EST).map(e=>'<span><i style="border:1px solid var(--line)"><b style="position:absolute;left:3px;right:3px;bottom:-1px;height:4px;border-radius:2px;background:'+css(e.c)+'"></b></i>Diario: '+e.l.toLowerCase()+'</span>').join('');
  // months
  let mh='';const big=view!=='all';
  $('months').classList.toggle('big',big);
@@ -325,6 +355,7 @@ function render(){
    if(big&&!(w==0||w==6)){
     const tl=tt.split(' · ').slice(1).filter(x=>!/anotaci|^Diario|^U\d+ sesión|^EXAMEN|^Corrección y refuerzo|^Presentación/.test(x));
     det+=tl.length?'<span><b>'+esc(tl.join(' · '))+'</b></span>':'';
+    const plc=!(v&&v.perdida)&&!h&&planOf(s);if(plc)det+='<span class="pt">'+esc(plc.t)+'</span>';
     if(v&&v.ev)det+=v.ev.slice(0,3).map(e=>'<span class="ev" style="--dc:'+css((TIPOS[e.tipo]||TIPOS.nota).c)+'">'+esc(e.texto)+'</span>').join('')+(v.ev.length>3?'<span>+'+(v.ev.length-3)+' más</span>':'');
     if(v&&v.diario&&v.diario.texto)det+='<span class="dtx">'+esc(v.diario.texto)+'</span>';
    }
@@ -335,7 +366,16 @@ function render(){
   mh+='<div class="m" id="m-'+y+'-'+pad(mo+1)+'"><h3>'+MES[mo][0].toUpperCase()+MES[mo].slice(1)+' '+y+'<small>'+(cnt?cnt+' sesiones':'sin clases')+'</small>'+(big?'<span class="nav"><button type="button" data-step="-1" aria-label="Mes anterior"'+(i==0?' disabled':'')+'>‹</button><button type="button" data-step="1" aria-label="Mes siguiente"'+(i==9?' disabled':'')+'>›</button></span>':'')+'</h3><div class="g"><div class="hd">'+['L','M','X','J','V'].map(x=>'<span>'+x+'</span>').join('')+'<span class="w">S</span><span class="w">D</span></div>'+cells+'</div></div>';
  }
  $('months').innerHTML=mh;
- renderAgenda();renderJSON();
+ renderAgenda();renderJSON();renderPlan();
+}
+function renderPlan(){
+ let o='';
+ for(const u of Object.keys(PLAN).map(Number)){
+  const ks={};for(const [k,x] of P.map)if(x.u===u&&(x.t==='c'||x.t==='x'))ks[x.i]=k;
+  o+='<div class="wrap"><h2>Diario de trabajo · U'+u+' '+esc(U[u].n)+'</h2><p class="note" style="margin-top:-6px">Propuesta sesión a sesión con la app isoLab. '+esc(PLAN[u].nota||'')+' Pulsa una fecha para abrir el día.</p><div class="scroll"><table class="stack dtab"><thead><tr><th>Sesión</th><th>Fecha</th><th>Teoría</th><th>Práctica</th><th>App</th></tr></thead><tbody>'+
+  PLAN[u].s.map((p,i)=>{const k=ks[i+1];return '<tr class="'+(k&&k<TK?'past':'')+'"><td class="k" data-l="Sesión">S'+(i+1)+'</td><td class="d" data-l="Fecha">'+(k?'<a href="#" data-k="'+k+'">'+f(PD(k))+'</a>':'—')+'</td><td data-l="Teoría"><span class="ttl">'+esc(p.t)+'</span>'+esc(p.teo)+'</td><td data-l="Práctica">'+esc(p.pra)+'</td><td data-l="App">'+recL(u,p.rec)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
+ }
+ $('diarios').innerHTML=o;
 }
 function renderAgenda(){
  const it=[];
@@ -362,6 +402,8 @@ function sheet(){
  else if(s){sub=s.t==='v'?esc(s.l):s.t==='p'?'Presentación de la materia':s.t==='r'?'U'+s.u+' · corrección y refuerzo':'U'+s.u+' · sesión '+s.i+' de 16 · '+esc(U[s.u].n);if(s.u>=0)sub='<span class="sw" style="background:'+css(U[s.u].c)+'"></span>'+sub}
  else sub=slot?'Clase':'Sin clase de TeI II';
  let o='<button class="x" id="sh-x" type="button" aria-label="Cerrar">×</button><h3 id="sh-t">'+fl(dt)+'</h3><p class="sub">'+sub+'</p><div class="saved"></div>';
+ const pl=planOf(s);
+ if(pl&&!(v.perdida&&slot))o+='<section><h4>Propuesta de sesión</h4><div class="plan" style="--uc:'+css(U[s.u].c)+'"><p><b>'+esc(pl.t)+'</b></p>'+(pl.teo?'<p><b>Teoría.</b> '+esc(pl.teo)+'</p>':'')+'<p><b>Práctica.</b> '+esc(pl.pra)+'</p>'+(pl.rec.length?'<p>'+recL(s.u,pl.rec)+'</p>':'')+'</div>'+(slot?'<div class="row" style="margin-top:8px"><button class="btn" type="button" data-act="plan2dia">Pasar al diario</button></div>':'')+'</section>';
  if(slot&&!(v.perdida)){
   const di=v.diario||{};
   o+='<section><h4>Diario de la sesión</h4><div class="seg3" role="group" aria-label="Estado de la sesión">'+Object.entries(EST).map(([id,e])=>'<button type="button" data-est="'+id+'" aria-pressed="'+(di.estado===id)+'" style="--bc:'+css(e.c)+'">'+e.l+'</button>').join('')+'</div><textarea id="sh-dia" rows="4" placeholder="Qué se ha hecho, por dónde vamos, qué queda pendiente…">'+esc(di.texto)+'</textarea></section>';
@@ -389,6 +431,7 @@ $('sheet').addEventListener('click',e=>{
  if(b.dataset.est){const d=day(k);d.diario.estado=d.diario.estado===b.dataset.est?'':b.dataset.est;return change(k)}
  if(b.dataset.del){const d=day(k),i=d.ev.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const [r]=d.ev.splice(i,1);return change(k,'Anotación quitada',()=>{day(k).ev.splice(i,0,r);change(k)})}
  const a=b.dataset.act,u=+b.dataset.u;
+ if(a==='plan2dia'){const pl=planOf(P.map.get(k));if(!pl)return;const d=day(k),txt=pl.t+(pl.teo?'\nTeoría: '+pl.teo:'')+'\nPráctica: '+pl.pra;const prev=d.diario.texto;d.diario.texto=prev?prev+'\n\n'+txt:txt;return change(k,'Propuesta copiada al diario',()=>{day(k).diario.texto=prev;change(k)})}
  if(a==='exdel'){const prev=cfg.ex[u];cfg.ex[u]='none';save('cfg');return change(k,'Examen de U'+u+' quitado',()=>{cfg.ex[u]=prev;save('cfg');change(k)})}
  if(a==='exauto'){cfg.ex[u]='auto';save('cfg');return change(k)}
  if(a==='exset'){const nu=+$('sh-exu').value,prev=cfg.ex[nu],old=P.examAt.get(k);cfg.ex[nu]=k;save('cfg');return change(k,'Examen de U'+nu+' en '+f(PD(k)),()=>{cfg.ex[nu]=prev;save('cfg');change(k)})}
@@ -401,6 +444,7 @@ $('sheet').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='sh-
 $('scrim').addEventListener('click',closeDay);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeDay()});
 $('months').addEventListener('click',e=>{const b=e.target.closest('.c[data-k]');if(b)openDay(b.dataset.k)});
+$('diarios').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){e.preventDefault();openDay(b.dataset.k)}});
 $('agenda').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openDay(b.dataset.k)});
 $('undo').addEventListener('click',()=>{const fn=undoFn;$('toast').style.display='none';undoFn=null;if(fn)fn()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});

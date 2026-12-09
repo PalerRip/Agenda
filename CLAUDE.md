@@ -43,11 +43,25 @@ No subir PDFs ni xlsx con nombres o datos personales.
 |---|---|---|---|
 | U1 | Materiales y ensayos | B · CE 2.1 | mié 14 oct |
 | U2 | Resolución de estructuras | C · CE 4.1 | vie 13 nov |
-| U3 | Neumática e hidráulica | C · CE 4.3, 3.1, 1.1 | mié 16 dic |
+| U3 | Neumática (este curso sin hidráulica) | C · CE 4.3, 3.1, 1.1 | mié 16 dic |
 | U4 | Circuitos digitales combinacionales | D · CE 4.5, 1.2 | mié 3 feb |
 | U5 | Circuitos de corriente alterna | D · CE 4.4, 1.3 | vie 5 mar |
 | U6 | Máquinas y motores térmicos. Circuitos frigoríficos | C · CE 4.2, 2.2, 6.1 | mar 13 abr |
 | U7 | Sistemas automáticos de control | F · CE 5.1, 5.2 | jue 13 may |
+
+## Decisiones de diseño
+
+- Paleta «Mediterráneo» (elegida por el autor): U1 #ffd95a · U2 #ff9e7a · U3 #4fc3f7 · U4 #9fa8ff · U5 #f48fb1 · U6 #81c784 · U7 #4dd0c4. Casilla de sesión: tinte suave (22 %) + banda lateral de 5 px del color; examen en color pleno con borde oscuro. Nada de tonos ocres apagados.
+- Vista mensual: chips «U3» (blanco) y «S5» (negro) arriba a la derecha; no repetir «unidad X sesión Y» en texto.
+- Fines de semana en columnas estrechas; cabeceras L-V en banda verde.
+
+## Diario de trabajo por unidad (propuesta de sesiones)
+
+- Fuente: apps isoLab del autor, repo `PalerRip/isolab-apps` (https://palerrip.github.io/isolab-apps/). Rutas de cada app: `#teoria-N`, `#tipo-N`, `#relacion`, `#circuitos`, `#teoria-apuntes`.
+- En la página: constante `PLAN[u] = {app, nota, s:[16 sesiones {t, teo, pra, rec:[[etiqueta, ruta]]}]}`. Se muestra en el panel del día («Propuesta de sesión» + «Pasar al diario»), en la vista mensual (título) y en la sección «Diario de trabajo».
+- Criterio: en unidades muy extensas (neumática, alterna, bloques) teoría general y breve en cada sesión, seguida de ejercicios de la app.
+- **Hecho: U3 Neumática** (Fluid isoLab, solo dominio neumático; nunca términos de hidráulica): S1-S9 cálculo (presión, cilindro, fuerzas, muelle, consumo, Boyle y condiciones normales, dimensionado, compresores, método), S10-S14 circuitos (simbología, válvulas, n1-n9, PAU p1-p19), S15 simulacro, S16 examen.
+- Pendiente: U1, U2, U4, U5, U6, U7 con el mismo formato (apps materiales, estructuras, digital, alterna, termo, bloques).
 
 ## Cómo funciona la página
 
@@ -86,3 +100,4 @@ No subir PDFs ni xlsx con nombres o datos personales.
 ## Registro de avance
 
 - **2026-12-09** · Creado el calendario de TeI II 2.º Bach B: secuenciación de 7 UD con colores, examen propuesto, cinta anual, tabla. Añadidos: cuadrícula con fines de semana estrechos, panel por día (diario, examen, sesión perdida, entregas/notas), vista mensual en grande, agenda, JSON. Fin de 2.º Bach fijado al 24 may. Repo `Agenda` creado y publicado en GitHub Pages.
+- **2026-12-09** · Paleta Mediterráneo, chips U/S en vista mensual y diario de trabajo de U3 Neumática basado en Fluid isoLab (sin hidráulica).
