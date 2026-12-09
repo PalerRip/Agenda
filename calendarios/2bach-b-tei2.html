@@ -45,6 +45,13 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
 .us{list-style:none;padding:0;margin:0}
 .us>li{border-top:1px solid var(--line);padding:10px 0}
 .us summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none;padding:2px 0}.us summary::-webkit-details-marker{display:none}.us summary::before{content:'▸';color:var(--mut);width:10px}.us details[open] summary::before{content:'▾'}.us .st{font-weight:700}.us .mu,.us .mu{color:var(--mut)}.us details>p,.us details>ul{margin-left:20px}
+.eb{font-size:12px;font-weight:800;border-radius:999px;padding:1px 9px;color:#fff;background:var(--bc);white-space:nowrap;align-self:center}.eb.o{background:none;color:var(--mut);border:1px dashed var(--mut)}
+.dtx2{margin:4px 0 8px 20px;padding:6px 10px;border-left:4px solid var(--green);background:color-mix(in srgb,var(--green) 8%,transparent);border-radius:4px;font-size:14px;white-space:pre-wrap}
+.prog{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;font-size:14px;color:var(--mut)}.prog .bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line)}
+.hoy{border:1px solid var(--line);border-left:8px solid var(--uc);border-radius:12px;padding:14px 18px;background:color-mix(in srgb,var(--uc) 10%,transparent)}
+.hoy .hh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hoy .lab{font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
+.hoy h3{margin:4px 0 8px;font-size:22px}.hoy .tg{display:inline-block;background:var(--uc);color:#1b1b1b;border-radius:6px;padding:0 8px;font-size:15px;vertical-align:middle}
+.hoy p{margin:0 0 6px}.hoy .pl{margin:0 0 8px}.hoy .row{margin-top:10px}.hoy a{color:var(--green);font-weight:600}
 .ub{all:unset;cursor:pointer;border-radius:6px}.ub:hover{text-decoration:underline}.ub:focus-visible{outline:2px solid var(--green)}
 .us .hd2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
 .us .hd2 b{font-size:16px}
@@ -178,6 +185,8 @@ footer{border-top:1px solid var(--line)}
 <div class="store" id="store">Cargando anotaciones…</div>
 <div class="warn" id="warn"></div>
 </div></header>
+
+<section class="band" style="padding-bottom:0"><div class="wrap" id="hoyc"></div></section>
 
 <section class="band"><div class="wrap">
 <h2>El curso de un vistazo</h2>
@@ -483,7 +492,7 @@ function render(){
   mh+='<div class="m" id="m-'+y+'-'+pad(mo+1)+'"><h3>'+MES[mo][0].toUpperCase()+MES[mo].slice(1)+' '+y+'<small>'+(cnt?cnt+' sesiones':'sin clases')+'</small>'+(big?'<span class="nav"><button type="button" data-step="-1" aria-label="Mes anterior"'+(i==0?' disabled':'')+'>‹</button><button type="button" data-step="1" aria-label="Mes siguiente"'+(i==9?' disabled':'')+'>›</button></span>':'')+'</h3><div class="g"><div class="hd">'+['L','M','X','J','V'].map(x=>'<span>'+x+'</span>').join('')+'<span class="w">S</span><span class="w">D</span></div>'+cells+'</div></div>';
  }
  $('months').innerHTML=mh;
- renderAgenda();renderJSON();
+ renderAgenda();renderJSON();renderHoy();
 }
 function renderPlan(){
  let o='';
@@ -510,14 +519,38 @@ function renderJSON(){const t=$('json');if(document.activeElement!==t)t.value=JS
 let cur=null;
 function openDay(k){cur=k;sheet();$('ov').classList.add('open');setTimeout(()=>$('sh-x')?.focus(),50)}
 function closeDay(){cur=null;$('ov').classList.remove('open')}
+const estB=(k)=>{const di=dias[k]&&dias[k].diario,e=di&&EST[di.estado];
+ if(dias[k]&&dias[k].perdida)return '<span class="eb" style="--bc:var(--mut)">Perdida</span>';
+ if(e)return '<span class="eb" style="--bc:'+css(e.c)+'">'+e.l+'</span>';
+ if(di&&di.texto)return '<span class="eb o">Con notas</span>';
+ return k<TK?'<span class="eb o">Sin diario</span>':''};
+const diaTxt=k=>{const di=dias[k]&&dias[k].diario;return di&&di.texto?'<div class="dtx2"><b>Diario.</b> '+esc(di.texto)+'</div>':''};
+function slotInfo(k){const x=P.map.get(k);if(!x)return null;
+ if(x.t==='c'||x.t==='x'){const p=PLAN[x.u]&&PLAN[x.u].s[x.i-1];return {u:x.u,tag:'U'+x.u+' · S'+x.i,t:p?p.t:(x.t==='x'?'Examen':'Sesión '+x.i),p}}
+ if(x.t==='p')return {u:0,tag:'Inicio',t:'Presentación de la materia'};
+ if(x.t==='r')return {u:x.u,tag:'U'+x.u,t:'Corrección del examen y refuerzo'};
+ return {u:-1,tag:'Repaso',t:x.l||'Repaso'}}
+function renderHoy(){
+ const ks=[...P.map.keys()].sort(),nx=ks.find(k=>k>=TK),prev=[...ks].reverse().find(k=>k<TK);
+ let o='';
+ if(nx){const si=slotInfo(nx),col=si.u>0?css(U[si.u].c):'var(--mut)';
+  o+='<div class="hoy" style="--uc:'+col+'"><div class="hh"><span class="lab">'+(nx===TK?'Hoy':'Próxima clase')+' · '+fl(PD(nx))+'</span>'+estB(nx)+'</div><h3><span class="tg">'+esc(si.tag)+'</span> '+esc(si.t)+'</h3>';
+  if(si.p){if(si.p.teo)o+='<p><b>Teoría necesaria.</b> '+esc(si.p.teo)+'</p>';o+='<p><b>En clase</b></p>'+praL(si.p.pra)+(si.p.rec.length?'<p>'+recL(si.u,si.p.rec)+'</p>':'')}
+  o+=diaTxt(nx)+'<div class="row"><button class="btn pri" type="button" data-k="'+nx+'">Abrir el día y escribir el diario</button>'+(si.u>0?'<button class="btn" type="button" data-u="'+si.u+'">Ver la unidad '+si.u+'</button>':'')+'</div></div>'}
+ else o+='<p class="note">No quedan clases en el curso.</p>';
+ if(prev){const di=dias[prev]&&dias[prev].diario;if(!(dias[prev]&&dias[prev].perdida)&&!(di&&(di.estado||di.texto))){const si=slotInfo(prev);o+='<p class="note" style="margin-top:8px">La clase anterior ('+f(PD(prev))+' · '+esc(si.tag+' '+si.t)+') no tiene diario. <a href="#" data-k="'+prev+'">Anotarlo</a></p>'}}
+ $('hoyc').innerHTML=o;
+}
 function unitKs(u){const ks={};for(const [k,x] of P.map)if(x.u===u&&(x.t==='c'||x.t==='x'))ks[x.i]=k;return ks}
 function openUnit(u){
  cur=null;const pl=PLAN[u],ks=unitKs(u),ex=P.exam[u];
  let o='<button class="x" id="sh-x" type="button" aria-label="Cerrar">×</button><h3 id="sh-t">U'+u+' · '+esc(U[u].n)+'</h3><p class="sub"><span class="sw" style="background:'+css(U[u].c)+'"></span>'+(ks[1]?f(PD(ks[1]))+' – '+f(PD(ks[16]||ks[1])):'')+(ex?' · examen '+f(PD(ex)):'')+'</p>';
  if(pl&&pl.nota)o+='<p style="color:var(--mut);margin:0 0 10px">'+esc(pl.nota)+'</p>';
+ {let h=0,pa=0,no=0,sd=0;for(let i=1;i<=16;i++){const k=ks[i];if(!k)continue;const e=dias[k]&&dias[k].diario&&dias[k].diario.estado;if(e==='hecho')h++;else if(e==='parcial')pa++;else if(e==='no')no++;else if(k<TK)sd++}
+  if(h+pa+no+sd)o+='<div class="prog"><div class="bar">'+[[h,'--ok'],[pa,'--part'],[no,'--no']].map(([n,c])=>n?'<i style="flex:'+n+';background:'+css(c)+'"></i>':'').join('')+'<i style="flex:'+(16-h-pa-no)+'"></i></div><span>'+h+' hechas'+(pa?' · '+pa+' parciales':'')+(no?' · '+no+' no se dieron':'')+(sd?' · '+sd+' pasadas sin diario':'')+'</span></div>'}
  o+='<div class="row" style="margin-bottom:10px"><button class="btn" type="button" data-dl="'+u+'">Descargar la propuesta</button><button class="btn" type="button" data-all>Desplegar todo</button></div><p class="note" style="margin:0 0 6px">Pulsa una sesión para ver su propuesta; la fecha abre el día.</p><ul class="us">';
  for(let i=1;i<=16;i++){const k=ks[i],p=pl&&pl.s[i-1];
-  o+='<li><details'+(k&&k===TK?' open':'')+'><summary><b class="sn">S'+i+'</b>'+(k?'<button type="button" class="dk" data-k="'+k+'">'+f(PD(k))+'</button>':'<span class="mu">sin fecha</span>')+'<span class="st">'+(p?esc(p.t):'')+'</span></summary>'+(p?(p.teo?'<p><b>Teoría necesaria.</b> '+esc(p.teo)+'</p>':'')+'<p><b>En clase</b></p>'+praL(p.pra)+(p.rec.length?'<p>'+recL(u,p.rec)+'</p>':''):'<p class="mu">Propuesta pendiente.</p>')+'</details></li>'}
+  o+='<li><details'+(k&&k===TK?' open':'')+'><summary><b class="sn">S'+i+'</b>'+(k?'<button type="button" class="dk" data-k="'+k+'">'+f(PD(k))+'</button>':'<span class="mu">sin fecha</span>')+'<span class="st">'+(p?esc(p.t):'')+'</span>'+(k?estB(k):'')+'</summary>'+(k?diaTxt(k):'')+(p?(p.teo?'<p><b>Teoría necesaria.</b> '+esc(p.teo)+'</p>':'')+'<p><b>En clase</b></p>'+praL(p.pra)+(p.rec.length?'<p>'+recL(u,p.rec)+'</p>':''):'<p class="mu">Propuesta pendiente.</p>')+'</details></li>'}
  $('sheet').innerHTML=o+'</ul>';$('ov').classList.add('open');setTimeout(()=>$('sh-x')?.focus(),50);
 }
 function downloadUnit(u){
@@ -587,6 +620,7 @@ $('scrim').addEventListener('click',closeDay);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeDay()});
 $('months').addEventListener('click',e=>{const b=e.target.closest('.c[data-k]');if(b)openDay(b.dataset.k)});
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(+b.dataset.u)});
+$('hoyc').addEventListener('click',e=>{const b=e.target.closest('[data-k],[data-u]');if(!b)return;e.preventDefault();b.dataset.k?openDay(b.dataset.k):openUnit(+b.dataset.u)});
 $('tb').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(+b.dataset.u)});
 $('agenda').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openDay(b.dataset.k)});
 $('undo').addEventListener('click',()=>{const fn=undoFn;$('toast').style.display='none';undoFn=null;if(fn)fn()});
