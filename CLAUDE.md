@@ -58,9 +58,9 @@ No subir PDFs ni xlsx con nombres o datos personales.
 ## Diario de trabajo por unidad (propuesta de sesiones)
 
 - Fuente: apps isoLab del autor, repo `PalerRip/isolab-apps` (https://palerrip.github.io/isolab-apps/). Rutas de cada app: `#teoria-N`, `#tipo-N`, `#relacion`, `#circuitos`, `#teoria-apuntes`.
-- En la página: constante `PLAN[u] = {app, nota, s:[16 sesiones {t, teo, pra, rec:[[etiqueta, ruta]]}]}`. Se muestra en el panel del día («Propuesta de sesión» + «Pasar al diario»), en la vista mensual (título) y en la sección «Diario de trabajo».
+- En la página: constante `PLAN[u] = {app, nota, s:[16 sesiones {t, teo, pra, rec:[[etiqueta, ruta]]}]}`. Se muestra en el panel del día («Propuesta de sesión» + «Pasar al diario»), en la vista mensual (título) y en el panel de unidad. **No hay listado largo en la página** (el autor lo quitó por extenso).
 - **Redacción:** lenguaje natural, como si lo escribiera el profesor («Calculamos la dureza Vickers a partir de las dos diagonales…»). Ecuaciones sí; códigos de ejercicio de la app (VA, T1b01, f3…) y siglas sin explicar, no. Campos: «Teoría necesaria» (explicación general de 2-3 frases, sin datos muy específicos) y «En clase» (lista de viñetas con los tipos de ejercicio; `pra` es un array).
-- **Cinta «El curso de un vistazo»:** al pulsar una unidad se abre su propuesta completa (16 sesiones con fecha); cada fecha abre el panel del día.
+- **Panel de unidad** (se abre al pulsar la unidad en la cinta o en la tabla «Unidades, fechas y examen»): 16 sesiones plegadas (S·fecha·título), se despliegan al pulsar; «Desplegar todo»; «Descargar la propuesta» genera un HTML imprimible de la unidad; cada fecha abre el panel del día.
 - **Criterio del autor (clave):** la materia se imparte orientada a la RESOLUCIÓN DE PROBLEMAS por falta de tiempo. No se da teoría descriptiva (qué es un compresor, válvulas, circuitos neumáticos…). En cada sesión solo la «teoría necesaria» para el tipo de ejercicio, explicada dentro del problema.
 - **Hecho (1.er trimestre):**
   - U1 Ensayos (app materiales): tracción (σ, ε, Hooke/E, ¿deforma?, coef. seguridad, alargamiento/estricción, completos) S1-S7; Brinell S8-S9; Vickers S10-S11; Charpy (energía, resiliencia, ángulos, masa del martillo) S12-S13; relación, simulacro, examen.
@@ -116,3 +116,4 @@ No subir PDFs ni xlsx con nombres o datos personales.
 - **2026-12-09** · Propuestas reescritas en lenguaje natural sin códigos; la cinta anual abre la propuesta de cada unidad.
 - **2026-12-09** · Teoría explicada de forma general y «En clase» como lista de tipos de ejercicio.
 - **2026-12-09** · Diarios de U4 Digital, U5 Alterna, U6 Térmicas y U7 Control según la descripción del autor: las 7 unidades tienen propuesta.
+- **2026-12-09** · Quitado el listado largo «Diario de trabajo»; propuesta en panel de unidad plegable con descarga.

@@ -44,6 +44,8 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
 .seg:hover{box-shadow:0 0 0 2px var(--ink)}
 .us{list-style:none;padding:0;margin:0}
 .us>li{border-top:1px solid var(--line);padding:10px 0}
+.us summary{cursor:pointer;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;list-style:none;padding:2px 0}.us summary::-webkit-details-marker{display:none}.us summary::before{content:'▸';color:var(--mut);width:10px}.us details[open] summary::before{content:'▾'}.us .st{font-weight:700}.us .mu,.us .mu{color:var(--mut)}.us details>p,.us details>ul{margin-left:20px}
+.ub{all:unset;cursor:pointer;border-radius:6px}.ub:hover{text-decoration:underline}.ub:focus-visible{outline:2px solid var(--green)}
 .us .hd2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
 .us .hd2 b{font-size:16px}
 .us button.dk{all:unset;cursor:pointer;color:var(--green);font-weight:800;white-space:nowrap}
@@ -188,7 +190,6 @@ footer{border-top:1px solid var(--line)}
 <div class="scroll"><table class="stack"><thead><tr><th>Unidad</th><th>Saberes · CE</th><th>Inicio</th><th>Fin</th><th>Examen</th><th style="text-align:right">Sesiones</th><th>Trim.</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div></section>
 
-<section class="band" style="padding-top:0" id="diarios"></section>
 
 <section class="band" style="padding-top:0"><div class="wrap">
 <div class="mhead"><h2>Calendario mes a mes</h2><button class="btn" id="hoy" type="button">Ir a hoy</button></div>
@@ -437,7 +438,7 @@ function render(){
  $('rib').innerHTML=r+'</div>';
  // table
  const tri=d=>!d?'':d<=T1E?'1.º':d<=T2E?'2.º':'3.º';
- $('tb').innerHTML=info.map(u=>'<tr><td data-l="Unidad"><span class="sw" style="background:'+css(u.c)+'"></span><b>'+(u.id?'U'+u.id+' ':'')+'</b>'+u.n+'</td><td data-l="Saberes · CE">'+(u.b?'Bloque '+u.b+' · '+u.ce:'')+'</td><td class="d" data-l="Inicio">'+(u.a?f(u.a):'—')+'</td><td class="d" data-l="Fin">'+(u.z?f(u.z):'—')+'</td><td class="d exd" data-l="Examen">'+(u.id?(u.ex?f(u.ex)+(u.mv?'<span class="tag">movido</span>':''):'<span class="tag">sin examen</span>'):'—')+'</td><td class="n" data-l="Sesiones">'+u.k+(u.id?' / '+u.s:'')+'</td><td data-l="Trim.">'+tri(u.ex||u.a)+'</td></tr>').join('');
+ $('tb').innerHTML=info.map(u=>'<tr><td data-l="Unidad"><span class="sw" style="background:'+css(u.c)+'"></span>'+(u.id&&PLAN[u.id]?'<button type="button" class="ub" data-u="'+u.id+'" title="Ver la propuesta de sesiones"><b>U'+u.id+'</b> '+u.n+'</button>':'<b>'+(u.id?'U'+u.id+' ':'')+'</b>'+u.n)+'</td><td data-l="Saberes · CE">'+(u.b?'Bloque '+u.b+' · '+u.ce:'')+'</td><td class="d" data-l="Inicio">'+(u.a?f(u.a):'—')+'</td><td class="d" data-l="Fin">'+(u.z?f(u.z):'—')+'</td><td class="d exd" data-l="Examen">'+(u.id?(u.ex?f(u.ex)+(u.mv?'<span class="tag">movido</span>':''):'<span class="tag">sin examen</span>'):'—')+'</td><td class="n" data-l="Sesiones">'+u.k+(u.id?' / '+u.s:'')+'</td><td data-l="Trim.">'+tri(u.ex||u.a)+'</td></tr>').join('');
  // legend
  const strip=c=>'repeating-linear-gradient(135deg,color-mix(in srgb,'+c+' 55%,var(--bg)) 0 5px,var(--bg) 5px 10px)';
  $('leg').innerHTML='<span><i style="background:color-mix(in srgb,var(--u1) 22%,var(--bg));border-left:5px solid var(--u1)">s5</i>Sesión 5 de la unidad</span><span><i style="background:var(--u1);border:2px solid var(--ink);color:#111">EX</i>Examen</span><span><i style="background:'+strip('var(--u1)')+'">C</i>Corrección</span><span><i style="background:'+strip('var(--ur)')+'">R</i>Repaso</span><span><i style="background:repeating-linear-gradient(45deg,var(--redbg) 0 5px,var(--bg) 5px 10px);border:1px dashed var(--red);color:var(--red)">✕</i>Sesión perdida</span><span><i style="background:var(--redbg);color:var(--red)">9</i>Festivo</span><span><i style="border:1px solid var(--line)">7</i>Sin clase de TeI II</span>'+Object.values(TIPOS).map(t=>'<span><i style="border:1px solid var(--line)"><b style="position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:'+(t.sq?'1px':'50%')+';background:'+css(t.c)+'"></b></i>'+t.l+'</span>').join('')+Object.values(EST).map(e=>'<span><i style="border:1px solid var(--line)"><b style="position:absolute;left:3px;right:3px;bottom:-1px;height:4px;border-radius:2px;background:'+css(e.c)+'"></b></i>Diario: '+e.l.toLowerCase()+'</span>').join('');
@@ -482,7 +483,7 @@ function render(){
   mh+='<div class="m" id="m-'+y+'-'+pad(mo+1)+'"><h3>'+MES[mo][0].toUpperCase()+MES[mo].slice(1)+' '+y+'<small>'+(cnt?cnt+' sesiones':'sin clases')+'</small>'+(big?'<span class="nav"><button type="button" data-step="-1" aria-label="Mes anterior"'+(i==0?' disabled':'')+'>‹</button><button type="button" data-step="1" aria-label="Mes siguiente"'+(i==9?' disabled':'')+'>›</button></span>':'')+'</h3><div class="g"><div class="hd">'+['L','M','X','J','V'].map(x=>'<span>'+x+'</span>').join('')+'<span class="w">S</span><span class="w">D</span></div>'+cells+'</div></div>';
  }
  $('months').innerHTML=mh;
- renderAgenda();renderJSON();renderPlan();
+ renderAgenda();renderJSON();
 }
 function renderPlan(){
  let o='';
@@ -491,7 +492,7 @@ function renderPlan(){
   o+='<div class="wrap"><h2>Diario de trabajo · U'+u+' '+esc(U[u].n)+'</h2><p class="note" style="margin-top:-6px">Propuesta sesión a sesión con la app isoLab. '+esc(PLAN[u].nota||'')+' Pulsa una fecha para abrir el día.</p><div class="scroll"><table class="stack dtab"><thead><tr><th>Sesión</th><th>Fecha</th><th>Teoría necesaria</th><th>En clase</th><th>App</th></tr></thead><tbody>'+
   PLAN[u].s.map((p,i)=>{const k=ks[i+1];return '<tr class="'+(k&&k<TK?'past':'')+'"><td class="k" data-l="Sesión">S'+(i+1)+'</td><td class="d" data-l="Fecha">'+(k?'<a href="#" data-k="'+k+'">'+f(PD(k))+'</a>':'—')+'</td><td data-l="Teoría"><span class="ttl">'+esc(p.t)+'</span>'+esc(p.teo)+'</td><td data-l="En clase">'+praL(p.pra)+'</td><td data-l="App">'+recL(u,p.rec)+'</td></tr>'}).join('')+'</tbody></table></div></div>';
  }
- $('diarios').innerHTML=o;
+ return o;
 }
 function renderAgenda(){
  const it=[];
@@ -509,15 +510,22 @@ function renderJSON(){const t=$('json');if(document.activeElement!==t)t.value=JS
 let cur=null;
 function openDay(k){cur=k;sheet();$('ov').classList.add('open');setTimeout(()=>$('sh-x')?.focus(),50)}
 function closeDay(){cur=null;$('ov').classList.remove('open')}
+function unitKs(u){const ks={};for(const [k,x] of P.map)if(x.u===u&&(x.t==='c'||x.t==='x'))ks[x.i]=k;return ks}
 function openUnit(u){
- cur=null;const pl=PLAN[u];const ks={},ex=P.exam[u];
- for(const [k,x] of P.map)if(x.u===u&&(x.t==='c'||x.t==='x'))ks[x.i]=k;
+ cur=null;const pl=PLAN[u],ks=unitKs(u),ex=P.exam[u];
  let o='<button class="x" id="sh-x" type="button" aria-label="Cerrar">×</button><h3 id="sh-t">U'+u+' · '+esc(U[u].n)+'</h3><p class="sub"><span class="sw" style="background:'+css(U[u].c)+'"></span>'+(ks[1]?f(PD(ks[1]))+' – '+f(PD(ks[16]||ks[1])):'')+(ex?' · examen '+f(PD(ex)):'')+'</p>';
- if(pl&&pl.nota)o+='<p style="color:var(--mut);margin:0 0 8px">'+esc(pl.nota)+'</p>';
- o+='<ul class="us">';
+ if(pl&&pl.nota)o+='<p style="color:var(--mut);margin:0 0 10px">'+esc(pl.nota)+'</p>';
+ o+='<div class="row" style="margin-bottom:10px"><button class="btn" type="button" data-dl="'+u+'">Descargar la propuesta</button><button class="btn" type="button" data-all>Desplegar todo</button></div><p class="note" style="margin:0 0 6px">Pulsa una sesión para ver su propuesta; la fecha abre el día.</p><ul class="us">';
  for(let i=1;i<=16;i++){const k=ks[i],p=pl&&pl.s[i-1];
-  o+='<li><div class="hd2"><b>S'+i+'</b>'+(k?'<button type="button" class="dk" data-k="'+k+'">'+f(PD(k))+'</button>':'<span style="color:var(--mut)">sin fecha</span>')+(p?'<b>'+esc(p.t)+'</b>':'')+'</div>'+(p?(p.teo?'<p><b>Teoría necesaria.</b> '+esc(p.teo)+'</p>':'')+'<p><b>En clase</b></p>'+praL(p.pra)+(p.rec.length?'<p>'+recL(u,p.rec)+'</p>':''):'<p style="color:var(--mut)">Propuesta pendiente.</p>')+'</li>'}
+  o+='<li><details'+(k&&k===TK?' open':'')+'><summary><b class="sn">S'+i+'</b>'+(k?'<button type="button" class="dk" data-k="'+k+'">'+f(PD(k))+'</button>':'<span class="mu">sin fecha</span>')+'<span class="st">'+(p?esc(p.t):'')+'</span></summary>'+(p?(p.teo?'<p><b>Teoría necesaria.</b> '+esc(p.teo)+'</p>':'')+'<p><b>En clase</b></p>'+praL(p.pra)+(p.rec.length?'<p>'+recL(u,p.rec)+'</p>':''):'<p class="mu">Propuesta pendiente.</p>')+'</details></li>'}
  $('sheet').innerHTML=o+'</ul>';$('ov').classList.add('open');setTimeout(()=>$('sh-x')?.focus(),50);
+}
+function downloadUnit(u){
+ const pl=PLAN[u],ks=unitKs(u),ex=P.exam[u],e=esc;
+ let b='<h1>U'+u+' · '+e(U[u].n)+'</h1><p class="m">'+e(GRUPO.curso)+' · '+e(GRUPO.materia)+(ks[1]?' · del '+f(PD(ks[1]))+' al '+f(PD(ks[16]||ks[1])):'')+(ex?' · examen '+f(PD(ex)):'')+'</p>'+(pl.nota?'<p>'+e(pl.nota)+'</p>':'');
+ pl.s.forEach((p,i)=>{const k=ks[i+1];b+='<section><h2>Sesión '+(i+1)+(k?' · '+f(PD(k)):'')+' — '+e(p.t)+'</h2>'+(p.teo?'<p><b>Teoría necesaria.</b> '+e(p.teo)+'</p>':'')+'<p><b>En clase</b></p>'+praL(p.pra)+(p.rec.length?'<p class="m">App: '+p.rec.map(([l,h])=>'<a href="'+APP+pl.app+'/#'+h+'">'+e(l)+'</a>').join(' · ')+'</p>':'')+'</section>'});
+ const html='<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>U'+u+' '+e(U[u].n)+' · propuesta de sesiones</title><style>body{font-family:system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 20px;line-height:1.5;color:#1d2a24}h1{border-bottom:6px solid '+U[u].c+';padding-bottom:6px}h2{font-size:17px;margin:0 0 6px}section{border-top:1px solid #ddd;padding:12px 0;break-inside:avoid}.m{color:#5c6b64;font-size:14px}ul{margin:4px 0 8px}a{color:#1f6b4f}</style></head><body>'+b+'</body></html>';
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='U'+u+' '+U[u].n.replace(/[^\wáéíóúñÁÉÍÓÚÑ .-]/g,'')+' - propuesta de sesiones.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);
 }
 function sheet(){
  const k=cur;if(!k)return;const dt=PD(k),w=dt.getDay(),h=H.get(k),v=dias[k]||{},s=P.map.get(k),slot=P.slots.has(k),xu=P.examAt.get(k);
@@ -554,7 +562,9 @@ function change(k,msg,undo){save(k);render();sheet();if(msg)toast(msg,undo)}
 $('sheet').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const k=cur;
  if(b.id==='sh-x')return closeDay();
- if(b.classList.contains('dk')){openDay(b.dataset.k);return}
+ if(b.classList.contains('dk')){e.preventDefault();openDay(b.dataset.k);return}
+ if(b.dataset.dl){downloadUnit(+b.dataset.dl);return}
+ if(b.hasAttribute('data-all')){const ds=[...$('sheet').querySelectorAll('.us details')],op=!ds.every(d=>d.open);ds.forEach(d=>d.open=op);b.textContent=op?'Plegar todo':'Desplegar todo';return}
  if(b.dataset.est){const d=day(k);d.diario.estado=d.diario.estado===b.dataset.est?'':b.dataset.est;return change(k)}
  if(b.dataset.del){const d=day(k),i=d.ev.findIndex(x=>x.id===b.dataset.del);if(i<0)return;const [r]=d.ev.splice(i,1);return change(k,'Anotación quitada',()=>{day(k).ev.splice(i,0,r);change(k)})}
  const a=b.dataset.act,u=+b.dataset.u;
@@ -572,7 +582,7 @@ $('scrim').addEventListener('click',closeDay);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeDay()});
 $('months').addEventListener('click',e=>{const b=e.target.closest('.c[data-k]');if(b)openDay(b.dataset.k)});
 $('rib').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(+b.dataset.u)});
-$('diarios').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){e.preventDefault();openDay(b.dataset.k)}});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(b)openUnit(+b.dataset.u)});
 $('agenda').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)openDay(b.dataset.k)});
 $('undo').addEventListener('click',()=>{const fn=undoFn;$('toast').style.display='none';undoFn=null;if(fn)fn()});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)setView(b.dataset.v)});
