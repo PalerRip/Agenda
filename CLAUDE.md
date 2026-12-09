@@ -66,7 +66,13 @@ No subir PDFs ni xlsx con nombres o datos personales.
   - U1 Ensayos (app materiales): tracción (σ, ε, Hooke/E, ¿deforma?, coef. seguridad, alargamiento/estricción, completos) S1-S7; Brinell S8-S9; Vickers S10-S11; Charpy (energía, resiliencia, ángulos, masa del martillo) S12-S13; relación, simulacro, examen.
   - U2 Estructuras (app estructuras, sin rutas hash): equilibrio del sólido rígido S1-S7 (momento de una fuerza, apoyos y DSL, barra+cable, jabalcón/polea, apoyos lisos/escalera, PAU); vigas isostáticas solo con cargas puntuales S8-S14 (reacciones, cortante, flector y Mmáx, varias cargas, voladizo empotrado, vigas con voladizo); simulacro, examen.
   - U3 Neumática (app fluidos, solo cálculo, nada de hidráulica ni circuitos): fuerzas S1-S5, consumo y condiciones normales S6-S8, dimensionado S9-S10, completos/varios cilindros/potencia S11-S13, relación, simulacro, examen.
-- Pendiente: U4, U5, U6, U7 con el mismo criterio (apps digital, alterna, termo, bloques). Rutas de Ensayos: `#teoria-b1..b4`, `#tipo-T1..T4`.
+- **Hecho (2.º y 3.er trimestre, según descripción del autor):**
+  - U4 Digital (app digital, rutas `#teoria`, `#problemas`): qué es la electrónica digital, binario, tablas de verdad de 2-4 variables, puertas lógicas y sus tablas, del circuito a la función, canónica **solo en minitérminos**, enunciados, simplificación **solo con Karnaugh** (2-3 y 4 variables), implementación; completos de función, circuito y enunciado.
+  - U5 Alterna (app alterna): complejos mínimos (binómica, polar/fasorial, operaciones), senoidal y fasor, R-L-C, impedancia y Ohm, RLC serie y paralelo, potencias P-Q-S, factor de potencia y su corrección, resonancia.
+  - U6 Termo (app termo, `#teoria-1..11`, `#tipo-1..3`): tres tipos de problema: energía de combustibles (S1-S3), máquinas térmicas motor/frigorífico/bomba de calor con rendimiento, eficiencia y Carnot (S4-S8), parámetros del motor: cilindrada, cámara de combustión, ciclos (S9-S11).
+  - U7 Bloques (app bloques, `#tipo-1..4` = reducción, relaciones entre señales, cálculo con valores, lazo abierto/cerrado; `#reductor`): sistema de control, lazo abierto/cerrado, elementos (transductores, sensores, comparador, controlador, actuador), sistemas reales; álgebra de bloques; cálculos con sistemas sencillos y unidades de parámetros.
+- Rutas de Ensayos: `#teoria-b1..b4`, `#tipo-T1..T4`.
+- «Pasar al diario» (panel del día): copia la propuesta de esa sesión al texto del diario de la sesión, para editarlo después.
 
 ## Cómo funciona la página
 
@@ -109,3 +115,4 @@ No subir PDFs ni xlsx con nombres o datos personales.
 - **2026-12-09** · Diarios reorientados a resolución de problemas: U1 Ensayos, U2 Estructuras y U3 Neumática (sin circuitos ni teoría de compresores).
 - **2026-12-09** · Propuestas reescritas en lenguaje natural sin códigos; la cinta anual abre la propuesta de cada unidad.
 - **2026-12-09** · Teoría explicada de forma general y «En clase» como lista de tipos de ejercicio.
+- **2026-12-09** · Diarios de U4 Digital, U5 Alterna, U6 Térmicas y U7 Control según la descripción del autor: las 7 unidades tienen propuesta.
