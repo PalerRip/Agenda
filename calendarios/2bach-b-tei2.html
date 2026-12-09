@@ -72,6 +72,9 @@ td.d{white-space:nowrap}
 .months.big .dots{display:none}
 .months.big .det{display:flex;flex-direction:column;gap:3px;font-size:13px;font-weight:400;line-height:1.25;text-align:left;width:100%}
 .det b{font-weight:800}
+.chips{position:absolute;top:5px;right:6px;display:flex;gap:3px}
+.chips b{font-size:13px;font-weight:800;line-height:1;padding:3px 5px;border-radius:4px;background:#fff;color:#111;box-shadow:0 0 0 1px #0002}
+.chips .cs{background:#111;color:#fff}
 .det .ev{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-left:7px;border-left:3px solid var(--dc)}
 .det .dtx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mut);font-style:italic}
 .months.big .c.xm .det .dtx{color:#333}
@@ -140,7 +143,7 @@ input[type=text],select{min-height:44px;border:1px solid var(--line);border-radi
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:20;display:none;gap:14px;align-items:center}
 .toast button{background:none;border:0;color:var(--u1);font-weight:800;cursor:pointer;min-height:36px}
 footer{border-top:1px solid var(--line)}
-@media(max-width:600px){.months.big .det{display:none}.months.big .dots{display:flex}.months.big .c{min-height:64px;font-size:14px;padding:4px}.months.big .c .s{position:static;align-self:flex-end;margin-top:auto}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.ag{grid-template-columns:max-content minmax(0,1fr)}.ag .k{grid-column:2}.ag span:last-child{grid-column:1/-1}}
+@media(max-width:600px){.months.big .chips{position:static;margin-top:auto;align-self:flex-end}.chips b{font-size:12px;padding:2px 3px}.months.big .det{display:none}.months.big .dots{display:flex}.months.big .c{min-height:64px;font-size:14px;padding:4px}.months.big .c .s{position:static;align-self:flex-end;margin-top:auto}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.ag{grid-template-columns:max-content minmax(0,1fr)}.ag .k{grid-column:2}.ag span:last-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.sheet,.scrim{transition:none}}
 </style>
 </head>
@@ -317,16 +320,17 @@ function render(){
    const xu=P.examAt.get(k);
    if(xu&&!(w==0||w==6)){cl=cl.replace(/ (cl|rc)/,'')+' xm';st='--uc:'+css(U[xu].c)+';';lab='EX';tt+=' · EXAMEN U'+xu}
    if(k===TK)cl+=' tday';
+   const chipU=xu?'U'+xu:(s&&s.u>0&&!(v&&v.perdida&&P.slots.has(k))&&!(w==0||w==6)&&!h?'U'+s.u:'');
    let extra='',det='';
    if(big&&!(w==0||w==6)){
-    const tl=tt.split(' · ').slice(1).filter(x=>!/anotaci|^Diario/.test(x));
+    const tl=tt.split(' · ').slice(1).filter(x=>!/anotaci|^Diario|^U\d+ sesión|^EXAMEN|^Corrección y refuerzo|^Presentación/.test(x));
     det+=tl.length?'<span><b>'+esc(tl.join(' · '))+'</b></span>':'';
     if(v&&v.ev)det+=v.ev.slice(0,3).map(e=>'<span class="ev" style="--dc:'+css((TIPOS[e.tipo]||TIPOS.nota).c)+'">'+esc(e.texto)+'</span>').join('')+(v.ev.length>3?'<span>+'+(v.ev.length-3)+' más</span>':'');
     if(v&&v.diario&&v.diario.texto)det+='<span class="dtx">'+esc(v.diario.texto)+'</span>';
    }
    if(v&&v.ev&&v.ev.length){const ts=[...new Set(v.ev.map(e=>e.tipo))].slice(0,3);extra+='<span class="dots">'+ts.map(t=>'<i class="'+(TIPOS[t]?.sq?'sq':'')+'" style="--dc:'+css((TIPOS[t]||TIPOS.nota).c)+'"></i>').join('')+'</span>';tt+=' · '+v.ev.length+' anotación(es)'}
    if(v&&v.diario&&v.diario.estado&&EST[v.diario.estado]){extra+='<span class="bar" style="--bc:'+css(EST[v.diario.estado].c)+'"></span>';tt+=' · Diario: '+EST[v.diario.estado].l}
-   cells+='<button type="button" class="'+cl+'" style="'+st+'" data-k="'+k+'" title="'+esc(tt)+'" aria-label="'+esc(tt)+'"><span>'+d+'</span>'+(lab!==''?'<span class="s">'+lab+'</span>':'')+(det?'<span class="det">'+det+'</span>':'')+extra+'</button>';
+   cells+='<button type="button" class="'+cl+'" style="'+st+'" data-k="'+k+'" title="'+esc(tt)+'" aria-label="'+esc(tt)+'"><span>'+d+'</span>'+(lab!==''?(big&&chipU?'<span class="chips"><b class="cu">'+chipU+'</b><b class="cs">'+(lab[0]==='s'?'S'+lab.slice(1):lab)+'</b></span>':'<span class="s">'+lab+'</span>'):'')+(det?'<span class="det">'+det+'</span>':'')+extra+'</button>';
   }
   mh+='<div class="m" id="m-'+y+'-'+pad(mo+1)+'"><h3>'+MES[mo][0].toUpperCase()+MES[mo].slice(1)+' '+y+'<small>'+(cnt?cnt+' sesiones':'sin clases')+'</small>'+(big?'<span class="nav"><button type="button" data-step="-1" aria-label="Mes anterior"'+(i==0?' disabled':'')+'>‹</button><button type="button" data-step="1" aria-label="Mes siguiente"'+(i==9?' disabled':'')+'>›</button></span>':'')+'</h3><div class="g"><div class="hd">'+['L','M','X','J','V'].map(x=>'<span>'+x+'</span>').join('')+'<span class="w">S</span><span class="w">D</span></div>'+cells+'</div></div>';
  }
