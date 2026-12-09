@@ -99,6 +99,8 @@ No subir PDFs ni xlsx con nombres o datos personales.
 
 ### Almacenamiento
 
+- **Decisión del autor (2026-12-09): los diarios se escriben en el visor de Claude** (artifact, https://claude.ai/artifact/N5CZtQ5ojZHgFe6JTa3eAb). La copia de GitHub Pages es de consulta y lo avisa en la cabecera.
+
 - **GitHub Pages / archivo local:** `localStorage` con clave `ctrl-unidades:<grupo>` (solo ese navegador). Copia de seguridad con «Copiar datos» (JSON).
 - **Artifact de Claude** (slug `aaa603ee-8b07-45b7-800e-77e6a582a9c0`): capability `db`, documentos `grupos/<id>` (cfg) y `grupos/<id>/dias/<fecha>`.
 - El calendario general leerá el JSON de cada grupo (mismo formato).
@@ -119,3 +121,4 @@ No subir PDFs ni xlsx con nombres o datos personales.
 - **2026-12-09** · Diarios de U4 Digital, U5 Alterna, U6 Térmicas y U7 Control según la descripción del autor: las 7 unidades tienen propuesta.
 - **2026-12-09** · Quitado el listado largo «Diario de trabajo»; propuesta en panel de unidad plegable con descarga.
 - **2026-12-09** · Tarjeta «Hoy» y propuesta frente a realidad (estado y diario) en el panel de unidad.
+- **2026-12-09** · Decidido: diarios en el visor de Claude; Pages muestra aviso con enlace.

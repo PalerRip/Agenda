@@ -52,6 +52,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
 .hoy .hh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hoy .lab{font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:.04em;font-size:13px}
 .hoy h3{margin:4px 0 8px;font-size:22px}.hoy .tg{display:inline-block;background:var(--uc);color:#1b1b1b;border-radius:6px;padding:0 8px;font-size:15px;vertical-align:middle}
 .hoy p{margin:0 0 6px}.hoy .pl{margin:0 0 8px}.hoy .row{margin-top:10px}.hoy a{color:var(--green);font-weight:600}
+.store a{color:inherit;text-decoration:underline}
 .ub{all:unset;cursor:pointer;border-radius:6px}.ub:hover{text-decoration:underline}.ub:focus-visible{outline:2px solid var(--green)}
 .us .hd2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
 .us .hd2 b{font-size:16px}
@@ -646,7 +647,8 @@ render();
 /* ---------- shared storage ---------- */
 const store=$('store');
 store.textContent='Las anotaciones se guardan en este navegador.';
-let settled=false;const timer=setTimeout(()=>{if(!settled)store.textContent='Las anotaciones se guardan en este navegador (sin conexión con el almacén del artifact).'},10000);
+if(/github\.io$/.test(location.hostname)||location.protocol==='file:'){store.innerHTML='Esta copia solo guarda en este navegador. <b>Los diarios se escriben en el <a href="https://claude.ai/artifact/N5CZtQ5ojZHgFe6JTa3eAb" target="_blank" rel="noopener">visor de Claude</a></b>, que guarda en la nube.';store.classList.add('pg')}
+let settled=false;const timer=setTimeout(()=>{if(!settled&&!store.classList.contains('pg'))store.textContent='Las anotaciones se guardan en este navegador (sin conexión con el almacén del artifact).'},10000);
 (async()=>{
  try{
   const d=window.claude&&await window.claude.use('db');if(!d)return;
