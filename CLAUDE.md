@@ -55,6 +55,7 @@ No subir PDFs ni xlsx con nombres o datos personales.
 - Vista mensual: chips «U3» (blanco) y «S5» (negro) arriba a la derecha; no repetir «unidad X sesión Y» en texto.
 - Fines de semana en columnas estrechas; cabeceras L-V en banda verde (primary container M3).
 - **Material Design 3 (2026-12-11, pedido por el autor):** semilla verde #1b6b45, superficies tonales (surface / surface-container), tipografía Roboto Flex (escala M3), top app bar fija que se eleva al desplazar (accesos «Ir a hoy» y «Ajustes»), riel de navegación en escritorio (≥840 px) y barra inferior en móvil con 4 destinos: Hoy · Curso · Calendario · Agenda. Contenido en tarjetas (radio 16), botones píldora (filled / tonal / text), chips de filtro para los meses, botones segmentados para el estado del diario, interruptor M3 para corrección y refuerzo, campos outlined, hoja lateral (escritorio) / hoja inferior con asa (móvil, ≤600 px) y snackbar. La paleta Mediterráneo de unidades y la lógica no cambian. Iconos SVG en línea (sin fuente de iconos).
+- **Tarjetas de unidad (2026-12-11)** en lugar de la tabla «Unidades, fechas y examen» (contenedor `#tb`, función `renderUT`): esquinas redondeadas, franja superior del color de la unidad; cabecera U·bloque·sesiones, nombre y compartimentos (Competencias, Criterios de evaluación, Periodo, Examen) + barra de seguimiento del diario. Al pulsar se expande a fila completa (View Transitions) con Fechas, Currículo (bloque y CE con resumen corto, constantes `BLOQ` y `COMP`, pendientes de revisar con la Orden) y Seguimiento/entregas; botones «Propuesta de sesiones» y «Cerrar». Móvil: una tarjeta por fila, compartimentos 2×2.
 
 ## Diario de trabajo por unidad (propuesta de sesiones)
 
@@ -124,3 +125,4 @@ No subir PDFs ni xlsx con nombres o datos personales.
 - **2026-12-09** · Tarjeta «Hoy» y propuesta frente a realidad (estado y diario) en el panel de unidad.
 - **2026-12-09** · Decidido: diarios en el visor de Claude; Pages muestra aviso con enlace.
 - **2026-12-11** · Rediseño con Material Design 3 (navegación por secciones, tarjetas, hoja inferior en móvil, ajustes en tarjeta propia) en calendario, portada y artifact.
+- **2026-12-11** · Tabla de unidades sustituida por tarjetas compartimentadas y desplegables.
